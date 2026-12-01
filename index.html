@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 Days of Networking & Telecom</title>
+<meta name="description" content="A free 30-day course on communication, telecom and computer networking, from signals to 5G, SDN and the cloud. Slides, notes, videos and 3D animations for every day.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="30 Days of Networking & Telecom — by Muhammad Uzair">
+<meta property="og:description" content="One concept a day, from signals to SD-WAN. Slides, notes, videos and 3D animations for every day of #30DaysOfNetworking.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050914">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B1020' stroke='%2322D3EE' stroke-width='4'/%3E%3Cpath d='M10 36 C16 18 22 18 27 32 S38 46 44 30' fill='none' stroke='%2322D3EE' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M40 38 H44 V24 H50 V38 H55' fill='none' stroke='%23F59E0B' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050914; --bg2:#0A1022; --card:rgba(17,25,48,.72); --line:rgba(148,163,184,.14); --line2:rgba(148,163,184,.24);
+  --tx:#E6EDF7; --tx2:#C3CEDF; --mu:#8A99B4;
+  --cy:#22D3EE; --vi:#A78BFA; --am:#F59E0B; --gr:#34D399; --pk:#F472B6;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,canvas,video,iframe{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:8px}
+
+/* backdrop */
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 85% -10%,rgba(167,139,250,.16),transparent 60%),
+    radial-gradient(800px 600px at -10% 20%,rgba(34,211,238,.12),transparent 60%),
+    radial-gradient(700px 500px at 50% 110%,rgba(245,158,11,.07),transparent 60%),
+    var(--bg)}
+.backdrop::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%)}
+
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,9,20,.72);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;min-width:0}
+.brand svg{flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font:600 11px var(--mono);color:var(--cy);letter-spacing:.06em}
+nav.top .sp{flex:1}
+.navlink{font-weight:600;font-size:14px;color:var(--tx2);padding:8px 12px;border-radius:10px}
+.navlink:hover{color:var(--tx);background:rgba(148,163,184,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;border:1px solid var(--line2);background:rgba(148,163,184,.06);transition:transform .15s,background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{background:rgba(148,163,184,.13);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--cy),#38BDF8 45%,var(--vi));color:#04101E;border-color:transparent;box-shadow:0 8px 30px -8px rgba(34,211,238,.55)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn svg{width:16px;height:16px;flex:none}
+@media (max-width:640px){.navlink.hide-m{display:none}}
+@media (max-width:420px){.hide-xs{display:none}.brand small{display:none}}
+
+/* hero */
+.hero{position:relative;padding:56px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--mono);letter-spacing:.08em;color:var(--cy);padding:7px 12px;border:1px solid rgba(34,211,238,.3);border-radius:999px;background:rgba(34,211,238,.07)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(36px,5.6vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:18px 0 16px}
+.grad{background:linear-gradient(95deg,var(--cy),var(--vi) 55%,var(--am));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.8vw,19px);color:var(--tx2);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stat{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);min-width:112px}
+.stat b{display:block;font:800 24px/1.1 Inter,sans-serif;letter-spacing:-.02em}
+.stat span{font:600 11px var(--mono);color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+.globe-box{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
+#globe{width:100%;height:100%}
+.globe-tag{position:absolute;font:700 11px var(--mono);letter-spacing:.05em;padding:6px 10px;border-radius:999px;border:1px solid var(--line2);background:rgba(10,16,34,.85);white-space:nowrap;animation:float 6s ease-in-out infinite}
+.globe-tag.t1{top:12%;left:2%;color:var(--cy)}
+.globe-tag.t2{top:26%;right:0;color:var(--am);animation-delay:-2s}
+.globe-tag.t3{bottom:14%;left:8%;color:var(--vi);animation-delay:-4s}
+.globe-tag.t4{bottom:6%;right:10%;color:var(--gr);animation-delay:-1s}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media (max-width:900px){
+  .hero{padding-top:34px}
+  .hero .wrap{grid-template-columns:1fr}
+  .globe-box{max-width:380px;order:-1;margin-bottom:-10px}
+}
+
+/* progress bar */
+.progress{margin-top:22px;max-width:560px}
+.progress .row{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--mu);margin-bottom:8px}
+.progress .bar{height:8px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--vi),var(--am));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+
+/* sections */
+section{padding:44px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.025em;line-height:1.15}
+.sec-head p{color:var(--mu);max-width:520px}
+
+/* stage overview */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stage{position:relative;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s;text-align:left}
+.stage:hover{transform:translateY(-3px);border-color:var(--c)}
+.stage::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.stage .num{font:700 12px var(--mono);color:var(--c);letter-spacing:.06em}
+.stage h3{font-size:18px;margin:8px 0 6px;letter-spacing:-.01em}
+.stage p{font-size:14px;color:var(--mu)}
+.stage .mini{display:flex;gap:4px;margin-top:14px}
+.stage .mini i{flex:1;height:5px;border-radius:3px;background:rgba(148,163,184,.16)}
+.stage .mini i.on{background:var(--c)}
+@media (max-width:900px){.stages{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.stages{grid-template-columns:1fr}}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;max-width:100%}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--tx2);transition:.15s}
+.chip:hover{color:var(--tx);border-color:var(--mu)}
+.chip.on{background:var(--tx);color:#06101F;border-color:var(--tx)}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;font:inherit;font-size:14px;color:var(--tx);background:rgba(10,16,34,.8);border:1px solid var(--line2);border-radius:12px;padding:10px 14px 10px 38px}
+.search input::placeholder{color:var(--mu)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mu)}
+
+/* day grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.day{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:transform .2s,border-color .2s,box-shadow .2s;min-height:178px;overflow:hidden;isolation:isolate}
+.day::after{content:"";position:absolute;inset:auto -40% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.0;filter:blur(50px);transition:opacity .3s;z-index:-1}
+.day:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 18px 40px -22px var(--c)}
+.day:hover::after{opacity:.22}
+.day .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.day .dn{font:800 30px/1 Inter,sans-serif;letter-spacing:-.04em;color:var(--c)}
+.day .dn small{font:700 11px var(--mono);color:var(--mu);letter-spacing:.06em;margin-left:4px}
+.badge{font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mu);white-space:nowrap}
+.badge.live{color:var(--gr);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+.badge.check{opacity:.6}
+.day h3{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.day p{font-size:13.5px;color:var(--mu);flex:1}
+.day .foot{display:flex;align-items:center;justify-content:space-between;font:600 11.5px var(--mono);color:var(--mu)}
+.day .foot .go{color:var(--c);display:flex;align-items:center;gap:4px}
+.icons{display:flex;gap:6px}
+.icons span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:rgba(148,163,184,.1);color:var(--tx2)}
+.icons svg{width:13px;height:13px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:40px;border:1px dashed var(--line2);border-radius:var(--r)}
+
+/* how it works */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.how div{padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.how b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(34,211,238,.12);color:var(--cy);margin-bottom:12px}
+.how b svg{width:18px;height:18px}
+.how h3{font-size:16px;margin-bottom:4px}
+.how p{font-size:14px;color:var(--mu)}
+@media (max-width:900px){.how{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.how{grid-template-columns:1fr}}
+
+/* ======== day view ======== */
+#dayView{padding:26px 0 40px}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);margin-bottom:22px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--tx)}
+.dhead{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:26px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(17,25,48,.9),rgba(10,16,34,.75));position:relative;overflow:hidden}
+.dhead::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 240px at 0% 0%,var(--cg),transparent 70%);pointer-events:none}
+.bignum{position:relative;width:120px;height:120px;border-radius:28px;display:grid;place-items:center;border:1px solid var(--c);background:rgba(5,9,20,.6);box-shadow:0 0 50px -12px var(--c),inset 0 0 30px -12px var(--c)}
+.bignum b{font:800 52px/1 Inter,sans-serif;letter-spacing:-.05em;color:var(--c)}
+.bignum span{position:absolute;top:10px;font:700 10px var(--mono);letter-spacing:.12em;color:var(--mu)}
+.dhead .meta{position:relative;min-width:0}
+.pill{display:inline-flex;align-items:center;gap:7px;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c);padding:6px 11px;border-radius:999px;border:1px solid var(--c);background:rgba(5,9,20,.5)}
+.dhead h1{font-size:clamp(28px,4.4vw,46px);margin:12px 0 8px}
+.dhead p{color:var(--tx2);font-size:16.5px;max-width:720px}
+.concepts{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.concepts span{font:600 12.5px var(--mono);padding:6px 10px;border-radius:9px;background:rgba(148,163,184,.09);border:1px solid var(--line);color:var(--tx2)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+@media (max-width:640px){
+  .dhead{grid-template-columns:1fr;padding:20px;gap:16px}
+  .bignum{width:84px;height:84px;border-radius:22px}
+  .bignum b{font-size:38px}
+  .bignum span{top:7px;font-size:9px}
+}
+
+.viewer{margin-top:22px;border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;background:rgba(5,9,20,.4)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:10px 14px;border-radius:12px;color:var(--mu)}
+.tab svg{width:16px;height:16px}
+.tab:hover{color:var(--tx);background:rgba(148,163,184,.08)}
+.tab.on{color:var(--tx);background:rgba(148,163,184,.14)}
+.tab.on svg{color:var(--c)}
+.pane{padding:18px}
+.ptool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.ptool .info{font:600 12.5px var(--mono);color:var(--mu);margin-right:auto}
+.pdfwrap{position:relative;max-height:78vh;overflow:auto;border-radius:14px;background:#0B1124;border:1px solid var(--line);padding:14px;scroll-behavior:smooth}
+.pdfwrap:fullscreen{max-height:none;padding:20px;background:#070B17}
+.pdfpage{position:relative;margin:0 auto 14px;background:#fff;border-radius:6px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);overflow:hidden}
+.pdfpage:last-child{margin-bottom:0}
+.pdfpage canvas{width:100%;height:auto}
+.pdfpage .ph{position:absolute;inset:0;display:grid;place-items:center;color:#64748B;font:600 13px var(--mono);background:#F1F5F9}
+.media{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.media video{width:100%;max-height:78vh;background:#000}
+.media iframe{width:100%;aspect-ratio:16/10;border:0;background:#03060D}
+.media.office iframe{aspect-ratio:16/10.5;background:#fff}
+.notice{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:14px;border:1px solid var(--line2);background:rgba(5,9,20,.5);color:var(--tx2);font-size:14.5px}
+.notice svg{flex:none;width:22px;height:22px;color:var(--c)}
+.notice b{color:var(--tx)}
+.soon{text-align:center;padding:50px 20px}
+.soon .ring{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px dashed var(--c);color:var(--c)}
+.soon .ring svg{width:30px;height:30px}
+.soon h3{font-size:20px;margin-bottom:6px}
+.soon p{color:var(--mu);max-width:460px;margin:0 auto}
+.loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:50px;color:var(--mu);font:600 13px var(--mono)}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--cy);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{display:block;padding:18px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:.2s}
+.pager a:hover{border-color:var(--line2);transform:translateY(-2px)}
+.pager small{font:700 11px var(--mono);letter-spacing:.06em;color:var(--mu)}
+.pager b{display:block;font-size:16px;margin-top:4px}
+.pager .next{text-align:right}
+.pager .ghost{visibility:hidden}
+
+
+/* ======== files list ======== */
+.files{display:grid;gap:10px}
+.file{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(5,9,20,.45);transition:border-color .15s,background .15s}
+.file.on{border-color:var(--c);background:rgba(148,163,184,.07)}
+.ficon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 11px var(--mono);letter-spacing:.02em;color:#06101F;background:var(--fc);box-shadow:0 6px 18px -8px var(--fc)}
+.fmeta{min-width:0}
+.fmeta b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmeta span{font:500 12px var(--mono);color:var(--mu)}
+.fbtns{display:flex;gap:6px}
+.ib{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--line2);background:rgba(148,163,184,.06);color:var(--tx2);transition:.15s}
+.ib:hover{color:var(--tx);background:rgba(148,163,184,.15)}
+.ib svg{width:17px;height:17px}
+.ib.danger:hover{color:#FCA5A5;border-color:rgba(248,113,113,.5)}
+@media (max-width:560px){
+  .file{grid-template-columns:auto 1fr;gap:12px}
+  .fbtns{grid-column:1/-1;justify-content:flex-end}
+  .ficon{width:40px;height:40px}
+}
+.filehead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.filehead h2{font-size:20px;letter-spacing:-.01em}
+.filehead small{display:block;font:600 12px var(--mono);color:var(--mu);margin-top:2px}
+.preview{margin-top:16px}
+.preview .imgbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0B1124;display:grid;place-items:center}
+.preview .imgbox img{max-height:78vh;width:auto;max-width:100%}
+.preview pre{max-height:70vh;overflow:auto;padding:16px;border-radius:14px;border:1px solid var(--line);background:#0B1124;font:500 13px/1.6 var(--mono);color:var(--tx2);white-space:pre-wrap;word-break:break-word}
+.preview audio{width:100%}
+
+/* ======== upload page ======== */
+#uploadView{padding:26px 0 50px}
+.up-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+@media (max-width:900px){.up-grid{grid-template-columns:1fr}}
+.card{padding:22px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.card h2{font-size:22px;letter-spacing:-.015em;margin-bottom:4px}
+.card > p{color:var(--mu);font-size:14.5px;margin-bottom:16px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font:700 12px var(--mono);letter-spacing:.05em;color:var(--tx2);margin-bottom:6px;text-transform:uppercase}
+.field input,.field select{width:100%;font:inherit;font-size:15px;color:var(--tx);background:rgba(5,9,20,.75);border:1px solid var(--line2);border-radius:12px;padding:11px 13px}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A99B4' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+.field small{display:block;color:var(--mu);font-size:12.5px;margin-top:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;padding:34px 18px;border-radius:18px;border:2px dashed var(--line2);background:rgba(34,211,238,.03);cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--cy);background:rgba(34,211,238,.08)}
+.drop .big{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(34,211,238,.12);color:var(--cy);margin-bottom:6px}
+.drop .big svg{width:28px;height:28px}
+.drop b{font-size:16px}
+.drop span{color:var(--mu);font-size:13.5px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.types{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
+.types i{font:700 10.5px var(--mono);font-style:normal;padding:3px 7px;border-radius:6px;background:rgba(148,163,184,.1);color:var(--tx2)}
+.queue{display:grid;gap:8px;margin-top:14px}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(5,9,20,.45)}
+.q .ficon{width:36px;height:36px;border-radius:10px;font-size:9.5px}
+.q .st{font:600 12px var(--mono);color:var(--mu);white-space:nowrap}
+.q .st.ok{color:var(--gr)} .q .st.err{color:#FCA5A5} .q .st.busy{color:var(--cy)}
+.linkbox{display:flex;gap:8px;align-items:center;padding:12px;border-radius:14px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.07);margin-top:14px}
+.linkbox code{flex:1;min-width:0;font:600 13px var(--mono);color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ok-msg{color:var(--gr);font-weight:600;font-size:14px;margin-top:10px}
+.err-msg{color:#FCA5A5;font-weight:600;font-size:14px;margin-top:10px}
+.steps{counter-reset:s;display:grid;gap:10px;margin-top:6px}
+.steps li{list-style:none;counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14px;color:var(--tx2)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(34,211,238,.12);color:var(--cy);font:800 12px var(--mono)}
+.conn{display:flex;align-items:center;gap:8px;font:600 12.5px var(--mono);color:var(--gr);margin-bottom:12px;flex-wrap:wrap}
+.conn i{width:8px;height:8px;border-radius:50%;background:var(--gr)}
+.conn button{margin-left:auto;color:var(--mu);text-decoration:underline;font-size:12.5px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:100;background:var(--tx);color:#06101F;font-weight:700;font-size:14px;padding:12px 18px;border-radius:12px;box-shadow:0 14px 40px -10px rgba(0,0,0,.6);transition:.3s;pointer-events:none;max-width:calc(100% - 40px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:20px;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer b{color:var(--tx)}
+.tagline{font:700 13px var(--mono);color:var(--cy)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body id="dayhub-root">
+<div class="backdrop"></div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Home">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0B1020" stroke="url(#lg)" stroke-width="4"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs><path d="M10 36 C16 18 22 18 27 32 S38 46 44 30" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/><path d="M40 38 H44 V24 H50 V38 H55" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>30 Days of Networking<small>#30DAYSOFNETWORKING</small></span>
+    </a>
+    <div class="sp"></div>
+    <a class="navlink hide-m" href="#roadmap" data-scroll="roadmap">Roadmap</a>
+    <a class="navlink hide-m" href="#how" data-scroll="how">How it works</a>
+    <a class="btn sm" href="#upload" title="Upload files (for the course owner)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="hide-xs">Upload</span></a>
+    <a class="btn sm primary" id="navLatest" href="#day-01">Start learning</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <div id="homeView">
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow"><i></i>LIVE SERIES · 30 DAYS · FREE</span>
+          <h1>From signals to <span class="grad">5G, SDN &amp; the cloud.</span></h1>
+          <p class="lead">A day-by-day course in communication, telecom and computer networking. Every day has one concept, explained in plain English, with slides, notes and videos you can view and download for free.</p>
+          <div class="cta">
+            <a class="btn primary" id="ctaLatest" href="#day-01">Start with Day 1 →</a>
+            <a class="btn" href="#roadmap" data-scroll="roadmap">See all 30 days</a>
+          </div>
+          <div class="progress">
+            <div class="row"><span>COURSE PROGRESS</span><span id="progTxt">Checking…</span></div>
+            <div class="bar"><i id="progBar"></i></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>30</b><span>Days</span></div>
+            <div class="stat"><b>4</b><span>Stages</span></div>
+            <div class="stat"><b id="statLive">–</b><span>Days live</span></div>
+            <div class="stat"><b id="statFiles">–</b><span>Resources</span></div>
+          </div>
+        </div>
+        <div class="globe-box" aria-hidden="true">
+          <canvas id="globe"></canvas>
+          <span class="globe-tag t1">OSI · TCP/IP</span>
+          <span class="globe-tag t2">5G · Wi-Fi 7</span>
+          <span class="globe-tag t3">BGP · OSPF</span>
+          <span class="globe-tag t4">SDN · Cloud</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="stagesSec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Four stages, one clear path</h2>
+          <p>The course builds step by step. Each stage uses what you learned in the one before.</p>
+        </div>
+        <div class="stages reveal" id="stages"></div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>The 30-day roadmap</h2>
+          <p>Open any day to view and download its slides, notes, sheets, pictures and videos. New days unlock as the series goes on.</p>
+        </div>
+        <div class="toolbar reveal">
+          <div class="chips" id="chips"></div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search a topic, e.g. subnetting, BGP, QAM" aria-label="Search topics">
+          </label>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>What you get every day</h2>
+          <p>Read the LinkedIn post for the quick idea. Come here to view and download the full material.</p>
+        </div>
+        <div class="how reveal">
+          <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></b><h3>Slides</h3><p>The full lesson with diagrams, formulas and worked examples. Read it here or download the PowerPoint.</p></div>
+          <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></b><h3>Notes &amp; sheets</h3><p>PDFs, Word docs and Excel sheets for deeper reading, practice and revision.</p></div>
+          <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg></b><h3>Video</h3><p>A short screen recording of the day's 3D animation, the same one shared on LinkedIn.</p></div>
+          <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></b><h3>Download anything</h3><p>Every file has its own download button, or grab the whole day as one ZIP.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= DAY ================= -->
+  <div id="dayView" hidden>
+    <div class="wrap" id="dayInner"></div>
+  </div>
+
+  <!-- ================= UPLOAD (only you can use it: needs your GitHub key) ================= -->
+  <div id="uploadView" hidden>
+    <div class="wrap">
+      <div class="crumbs"><a href="#">Home</a><span>/</span><span style="color:var(--tx)">Upload files</span></div>
+      <div id="envNote" class="notice" style="margin-bottom:16px;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.07)" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--am)"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <div><b>You're looking at a preview copy of the site.</b> Uploading and sharing only work once the site is live on your free GitHub address (<code style="font-family:var(--mono)">your-name.github.io</code>). Follow steps 1 to 3 below. It takes about 15 minutes, one time only.</div>
+      </div>
+      <div id="upSetup" class="card" hidden>
+        <h2>Set up uploading (one time)</h2>
+        <p>This page is for the course owner. Your files are saved on your free GitHub website, and visitors can view and download them from each day's page.</p>
+        <ol class="steps" style="margin-bottom:20px">
+          <li><div><b>Put the site online.</b> Create a free account at <a href="https://github.com/signup" target="_blank" rel="noopener" style="color:var(--cy)">github.com</a>, make a public repository named <code style="font-family:var(--mono)">30-days-networking</code>, upload the website files, then switch on <b>Settings → Pages</b>.</div></li>
+          <li><div><b>Create your upload key.</b> Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--cy)">this GitHub page</a> → choose <b>Only select repositories</b> → <code style="font-family:var(--mono)">30-days-networking</code> → set <b>Contents</b> to <b>Read and write</b> → Generate → copy the key.</div></li>
+          <li><div><b>Paste the key below</b> on your live site (<code style="font-family:var(--mono)">…github.io/30-days-networking/#upload</code>) and press Connect. The key stays only in this browser.</div></li>
+        </ol>
+        <label class="field"><span>GitHub key (fine-grained token)</span><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"><small>How to get it: see “Part 2” in the setup guide (README).</small></label>
+        <div class="row2">
+          <label class="field"><span>GitHub username</span><input id="own" type="text" autocomplete="off" placeholder="your-username"></label>
+          <label class="field"><span>Repository name</span><input id="rep" type="text" autocomplete="off" placeholder="30-days-networking"></label>
+        </div>
+        <button class="btn primary" id="connectBtn">Connect</button>
+        <div id="setupMsg"></div>
+      </div>
+      <div id="upMain" hidden>
+        <div class="up-grid">
+          <div class="card">
+            <div class="conn"><i></i><span id="connTxt">Connected</span><button id="discBtn">Disconnect this device</button></div>
+            <h2>Upload files</h2>
+            <p>Choose the day, add any files, and press Upload. The day's link is ready to paste into your LinkedIn post.</p>
+            <label class="field"><span>Day</span><select id="daySel"></select></label>
+            <label class="drop" id="drop">
+              <input id="fileIn" type="file" multiple>
+              <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+              <b>Drop files here, or tap to choose</b>
+              <span>Any file type · up to 50 MB each</span>
+              <div class="types"><i>PPTX</i><i>PDF</i><i>XLSX</i><i>DOCX</i><i>JPG</i><i>PNG</i><i>MP4</i><i>HTML</i><i>ZIP</i><i>…</i></div>
+            </label>
+            <div class="queue" id="queue"></div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <button class="btn primary" id="upBtn" disabled>Upload</button>
+              <button class="btn" id="clearBtn" hidden>Clear list</button>
+            </div>
+            <div id="upMsg"></div>
+            <div id="linkOut"></div>
+          </div>
+          <div class="card">
+            <h2 id="curTitle">Files on this day</h2>
+            <p id="curSub">Everything visitors can see and download for this day.</p>
+            <div class="files" id="curFiles"></div>
+            <div class="linkbox" style="border-color:var(--line2);background:rgba(5,9,20,.4)">
+              <code id="curLink"></code>
+              <button class="btn sm" id="curCopy">Copy link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b id="footName">Muhammad Uzair</b> · 30 Days of Networking &amp; Telecom</div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <a class="btn sm" id="footUpload" href="#upload">Upload files</a>
+      <span class="tagline">#30DaysOfNetworking</span>
+      <a class="btn sm" id="footLinkedIn" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        Follow on LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   SETTINGS — edit these lines only
+   ===================================================================== */
+const CONFIG = {
+  author: "Muhammad Uzair",
+  linkedin: "",          // your LinkedIn profile URL, e.g. "https://www.linkedin.com/in/your-name/"
+  githubUser: "",        // optional: your GitHub username (found automatically on github.io)
+  githubRepo: "",        // optional: your repository name (found automatically on github.io)
+  branch: "main",
+  folder: "files",       // where uploads are stored in the repository
+  maxMB: 50,             // largest file the Upload page accepts
+};
+/* Uploads go to files/day-dd/<file name>, and files/manifest.json lists them.
+   Use the Upload page (your-site/#upload) — no need to edit this file. */
+
+const STAGES = [
+  { id:1, name:"Foundations",          days:"Days 1–7",   color:"#22D3EE", blurb:"Signals, cables, fiber and how data physically travels." },
+  { id:2, name:"Core networking",      days:"Days 8–15",  color:"#A78BFA", blurb:"OSI, TCP/IP, devices, Ethernet, IP addressing and subnetting." },
+  { id:3, name:"Telecom & wireless",   days:"Days 16–22", color:"#F59E0B", blurb:"Protocols, routing, VoIP, Wi-Fi, 4G and 5G." },
+  { id:4, name:"Advanced & modern",    days:"Days 23–30", color:"#34D399", blurb:"Backbones, WAN, security, SDN, cloud and troubleshooting." },
+];
+
+const DAYS = [
+  [1,1,"What is communication?","The Shannon model: how any message gets from sender to receiver, and what gets in the way.",["Sender","Message","Channel","Receiver","Noise","Feedback"]],
+  [2,1,"Signals: analog vs digital","How information becomes a wave, and why the world switched to 0s and 1s.",["Amplitude","Frequency","Phase","Bandwidth","Bits","Sampling"]],
+  [3,1,"Data transmission modes","Who can talk, when, and how many bits move at the same time.",["Simplex","Half-duplex","Full-duplex","Serial vs parallel","Baud vs bit rate"]],
+  [4,1,"Transmission media","The roads data travels on, from copper and glass to open air.",["Twisted pair","Coaxial","Fiber optic","Radio","Microwave","Satellite"]],
+  [5,1,"Modulation and encoding","How bits ride on a wave, and how they become voltage levels on a wire.",["AM / FM / PM","ASK / FSK / PSK","QAM","Line coding"]],
+  [6,1,"Multiplexing","How one link carries thousands of conversations at once.",["FDM","TDM","WDM","CDMA"]],
+  [7,1,"Network types and topologies","Networks sorted by size and by shape.",["PAN","LAN","MAN","WAN","Bus","Star","Ring","Mesh","Hybrid"]],
+  [8,2,"The OSI model","The seven-layer map every network engineer uses to think and troubleshoot.",["7 layers","Encapsulation","PDUs"]],
+  [9,2,"The TCP/IP model","The model the internet actually runs on, and the journey of one packet.",["4 layers","OSI mapping","Packet journey"]],
+  [10,2,"Network devices","The hardware that moves, connects and protects traffic.",["Hub","Switch","Router","Bridge","Access point","Modem","Firewall"]],
+  [11,2,"Ethernet and switching","How switches learn addresses, forward frames and keep LANs loop-free.",["MAC address","Frames","CSMA/CD","MAC table","VLAN","STP"]],
+  [12,2,"IPv4 addressing","An address for every device, and how we stretched a limited supply.",["Classes","Public vs private","Subnet mask","NAT"]],
+  [13,2,"Subnetting and CIDR","Cutting networks to the right size without wasting addresses.",["Network / host bits","CIDR","VLSM","Worked example"]],
+  [14,2,"IPv6","The long-term answer to running out of IPv4 addresses.",["128-bit","Notation","Address types","SLAAC","Dual stack"]],
+  [15,2,"TCP vs UDP and ports","Reliable delivery versus raw speed, and how data finds the right app.",["3-way handshake","Reliability","Flow control","Well-known ports"]],
+  [16,3,"Application protocols","The everyday protocols behind every click, email and login.",["DNS","DHCP","HTTP/HTTPS","FTP","SMTP","SSH"]],
+  [17,3,"Routing basics","How routers pick the next hop between networks.",["Routing table","Static vs dynamic","Default gateway","Longest prefix match"]],
+  [18,3,"Routing protocols","How routers learn the map of the internet on their own.",["RIP","OSPF","EIGRP","BGP","Distance vector vs link state"]],
+  [19,3,"Telephony: PSTN to VoIP","From the classic phone network to voice over IP.",["Circuit vs packet switching","SIP","RTP","Codecs"]],
+  [20,3,"Wi-Fi","The 802.11 family, its frequency bands and how to secure it.",["802.11 a/b/g/n/ac/ax/be","Channels","2.4 / 5 / 6 GHz","WPA3"]],
+  [21,3,"Cellular networks: 1G to 4G","Why it's called a cell phone, and how each generation changed mobile.",["Cells","Handover","GSM","UMTS","LTE"]],
+  [22,3,"5G and beyond","Not just faster 4G: the three goals of 5G and where 6G is heading.",["eMBB","URLLC","mMTC","mmWave","Network slicing","6G outlook"]],
+  [23,4,"Optical and backbone networks","The glass backbone of the internet, under land and sea.",["Fiber types","DWDM","Submarine cables","Internet backbone"]],
+  [24,4,"WAN technologies","How companies connect offices across cities and countries.",["MPLS","Leased lines","IPsec VPN","SSL VPN","SD-WAN"]],
+  [25,4,"Network security basics","The CIA triad, common attacks and the defenses against them.",["CIA triad","Common attacks","Firewalls","IDS / IPS"]],
+  [26,4,"Cryptography in networks","The maths behind the padlock in your browser.",["Symmetric vs asymmetric","TLS","PKI","Certificates"]],
+  [27,4,"QoS and network performance","Why \"the internet is slow\" can mean five different things.",["Latency","Jitter","Packet loss","Throughput","Traffic shaping"]],
+  [28,4,"SDN and NFV","Networking becomes software: controllers and virtual network functions.",["Control vs data plane","Controllers","VNFs"]],
+  [29,4,"Cloud, IoT and edge networking","Where networking is heading: VPCs, CDNs, IoT and the edge.",["VPC","CDN","MQTT","Edge computing"]],
+  [30,4,"Troubleshooting and wrap-up","The tools engineers use every day, and a recap of the whole course.",["ping","traceroute","nslookup","Wireshark","Course recap"]],
+].map(([n,s,title,sum,concepts]) => ({ n, s, title, sum, concepts }));
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+const stageOf = d => STAGES[d.s-1];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const ICONS = {
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1-1"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  zip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8"/><path d="M1 3h22v5H1zM10 12h4"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+};
+
+/* ---------- file types ---------- */
+const KINDS = {
+  pdf:   { label:"PDF",        color:"#F87171", view:"pdf" },
+  ppt:   { label:"PowerPoint", color:"#FB923C", view:"office" },
+  word:  { label:"Word",       color:"#60A5FA", view:"office" },
+  excel: { label:"Excel",      color:"#34D399", view:"office" },
+  image: { label:"Picture",    color:"#F472B6", view:"image" },
+  video: { label:"Video",      color:"#A78BFA", view:"video" },
+  audio: { label:"Audio",      color:"#C084FC", view:"audio" },
+  html:  { label:"Web page",   color:"#22D3EE", view:"html" },
+  text:  { label:"Text",       color:"#CBD5E1", view:"text" },
+  zip:   { label:"Archive",    color:"#FBBF24", view:null },
+  other: { label:"File",       color:"#94A3B8", view:null },
+};
+const EXT = {
+  pdf:"pdf", ppt:"ppt", pptx:"ppt", pps:"ppt", ppsx:"ppt", odp:"ppt",
+  doc:"word", docx:"word", odt:"word", rtf:"word",
+  xls:"excel", xlsx:"excel", xlsm:"excel", ods:"excel", csv:"text",
+  png:"image", jpg:"image", jpeg:"image", gif:"image", webp:"image", svg:"image", bmp:"image", avif:"image",
+  mp4:"video", webm:"video", mov:"video", m4v:"video", ogv:"video",
+  mp3:"audio", wav:"audio", m4a:"audio", ogg:"audio", aac:"audio",
+  html:"html", htm:"html",
+  txt:"text", md:"text", json:"text", log:"text", cfg:"text", conf:"text", py:"text",
+  zip:"zip", rar:"zip", "7z":"zip", tar:"zip", gz:"zip",
+};
+const extOf = name => (name.split(".").pop() || "").toLowerCase();
+const kindOf = name => KINDS[EXT[extOf(name)] || "other"];
+const OFFICE_SUPPORTED = ["ppt","pptx","pps","ppsx","doc","docx","xls","xlsx","xlsm"];
+function fmtSize(b){ if (b == null) return ""; if (b < 1024) return b + " B"; if (b < 1048576) return (b/1024).toFixed(0) + " KB"; return (b/1048576).toFixed(1) + " MB"; }
+function fileIcon(name){ const k = kindOf(name); const e = extOf(name).slice(0,4).toUpperCase() || "FILE"; return `<div class="ficon" style="--fc:${k.color}">${esc(e)}</div>`; }
+
+/* ---------- site address helpers ---------- */
+const siteBase = () => location.origin + location.pathname.replace(/index\.html$/, "");
+const fileUrl = path => siteBase() + path.split("/").map(encodeURIComponent).join("/");
+const dayLink = n => siteBase() + "#day-" + pad(n);
+
+/* ---------- manifest (list of uploaded files) ---------- */
+let MANIFEST = { days:{} };
+async function loadManifest(){
+  if (location.protocol === "file:") return MANIFEST;
+  try {
+    const r = await fetch(`${CONFIG.folder}/manifest.json?t=${Date.now()}`, { cache:"no-store" });
+    if (r.ok){ const j = await r.json(); if (j && j.days) MANIFEST = j; }
+  } catch (e) {}
+  return MANIFEST;
+}
+const filesOf = n => (MANIFEST.days[String(n)] || []);
+const isLive = n => filesOf(n).length > 0;
+const countFiles = () => Object.values(MANIFEST.days).reduce((a, l) => a + l.length, 0);
+
+/* ---------- home ---------- */
+let filter = 0, query = "", loaded = false;
+function renderStages(){
+  $("#stages").innerHTML = STAGES.map(st => {
+    const ds = DAYS.filter(d => d.s === st.id);
+    return `<button class="stage" style="--c:${st.color}" data-stage="${st.id}">
+      <div class="num">STAGE ${st.id} · ${st.days.toUpperCase()}</div>
+      <h3>${st.name}</h3><p>${st.blurb}</p>
+      <div class="mini">${ds.map(d => `<i class="${isLive(d.n)?'on':''}" title="Day ${d.n}"></i>`).join("")}</div>
+    </button>`; }).join("");
+  document.querySelectorAll(".stage").forEach(b => b.onclick = () => { filter = +b.dataset.stage; renderChips(); renderGrid(); scrollToId("roadmap"); });
+}
+function renderChips(){
+  const items = [{id:0,name:"All days"}, ...STAGES];
+  $("#chips").innerHTML = items.map(s => `<button class="chip ${filter===s.id?'on':''}" data-f="${s.id}">${s.name}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => { filter = +c.dataset.f; renderChips(); renderGrid(); });
+}
+function renderGrid(){
+  const q = query.trim().toLowerCase();
+  const list = DAYS.filter(d => (!filter || d.s === filter) &&
+    (!q || (d.title + " " + d.sum + " " + d.concepts.join(" ") + " day " + d.n).toLowerCase().includes(q)));
+  if (!list.length){ $("#grid").innerHTML = `<div class="empty">No day matches “${esc(q)}”. Try another word.</div>`; return; }
+  $("#grid").innerHTML = list.map(d => {
+    const st = stageOf(d), fl = filesOf(d.n), live = fl.length > 0;
+    const kinds = [...new Set(fl.map(f => extOf(f.name).slice(0,4).toUpperCase()))].slice(0,4);
+    return `<a class="day" href="#day-${pad(d.n)}" style="--c:${st.color}">
+      <div class="top"><div class="dn">${pad(d.n)}<small>/ 30</small></div>
+        <span class="badge ${live?'live':''} ${loaded?'':'check'}">${live?'● Live':(loaded?'Coming soon':'…')}</span></div>
+      <h3>${d.title}</h3><p>${d.sum}</p>
+      <div class="foot"><div class="icons">${kinds.map(k => `<span style="width:auto;padding:0 6px;font:700 9.5px var(--mono)">${esc(k)}</span>`).join("")}</div>
+        <span class="go">${live ? fl.length + (fl.length === 1 ? " file" : " files") + " →" : "Preview →"}</span></div>
+    </a>`; }).join("");
+}
+function renderProgress(){
+  const live = DAYS.filter(d => isLive(d.n)).length;
+  $("#progTxt").textContent = live + " / 30 days live";
+  $("#progBar").style.width = (live/30*100) + "%";
+  $("#statLive").textContent = live;
+  $("#statFiles").textContent = countFiles();
+  const latest = [...DAYS].reverse().find(d => isLive(d.n));
+  const target = latest ? latest.n : 1;
+  $("#ctaLatest").href = "#day-" + pad(target);
+  $("#ctaLatest").textContent = latest ? `Open the latest: Day ${target} →` : "Start with Day 1 →";
+  $("#navLatest").href = "#day-" + pad(target);
+  $("#navLatest").textContent = latest ? "Latest day" : "Start learning";
+}
+
+/* ---------- previews ---------- */
+let pdfjsReady = null;
+function loadPdfJs(){
+  if (pdfjsReady) return pdfjsReady;
+  pdfjsReady = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; res(window.pdfjsLib); };
+    s.onerror = () => { pdfjsReady = null; rej(new Error("pdf.js failed to load")); };
+    document.head.appendChild(s);
+  });
+  return pdfjsReady;
+}
+let renderToken = 0;
+async function showPdf(box, url){
+  const token = renderToken;
+  box.innerHTML = `<div class="ptool"><span class="info" id="pinfo">Loading…</span>
+     <button class="btn sm" id="pfull">${ICONS.full}Full screen</button>
+     <a class="btn sm" href="${url}" target="_blank" rel="noopener">${ICONS.ext}Open</a></div>
+     <div class="pdfwrap" id="pwrap"><div class="loading"><span class="spin"></span>Loading pages…</div></div>`;
+  const wrap = box.querySelector("#pwrap"), info = box.querySelector("#pinfo");
+  box.querySelector("#pfull").onclick = () => { (wrap.requestFullscreen ? wrap.requestFullscreen() : Promise.reject()).catch(() => window.open(url, "_blank")); };
+  try {
+    const lib = await loadPdfJs();
+    const pdf = await lib.getDocument({ url }).promise;
+    if (token !== renderToken) return;
+    info.textContent = `${pdf.numPages} ${pdf.numPages === 1 ? "page" : "pages"} · scroll to read`;
+    wrap.innerHTML = "";
+    const first = await pdf.getPage(1); const vp1 = first.getViewport({ scale:1 });
+    const holders = [];
+    for (let i = 1; i <= pdf.numPages; i++){
+      const h = document.createElement("div"); h.className = "pdfpage"; h.dataset.p = i;
+      h.style.aspectRatio = (vp1.width / vp1.height).toFixed(4); h.style.maxWidth = vp1.width > vp1.height ? "1100px" : "820px";
+      h.innerHTML = `<div class="ph">Page ${i}</div>`; wrap.appendChild(h); holders.push(h);
+    }
+    const draw = async h => {
+      if (h.dataset.done) return; h.dataset.done = 1;
+      const page = await pdf.getPage(+h.dataset.p);
+      const w = h.clientWidth || 800, dpr = Math.min(2, window.devicePixelRatio || 1);
+      const vp = page.getViewport({ scale: (w * dpr) / page.getViewport({ scale:1 }).width });
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+      await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      h.innerHTML = ""; h.appendChild(c);
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) draw(e.target); }), { root: wrap, rootMargin: "600px 0px" });
+    holders.forEach(h => io.observe(h));
+    let ticking = false;
+    wrap.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+      ticking = false; const mid = wrap.scrollTop + wrap.clientHeight/3; let p = 1;
+      for (const h of holders){ if (h.offsetTop <= mid) p = +h.dataset.p; }
+      info.textContent = `Page ${p} of ${pdf.numPages}`; }); });
+  } catch (e) {
+    if (token !== renderToken) return;
+    info.textContent = "PDF";
+    wrap.innerHTML = `<div class="notice">${ICONS.info}<div><b>This PDF can't be shown here.</b> Tap <a href="${url}" target="_blank" rel="noopener" style="color:var(--cy)">Open</a> to read it in a new tab, or download it.</div></div>`;
+  }
+}
+function officeViewerOK(){
+  const h = location.hostname;
+  return location.protocol === "https:" && !/^(localhost|127\.|192\.168\.)/.test(h) && !h.endsWith("claude.ai") && !h.endsWith("claudeusercontent.com");
+}
+function showPreview(f){
+  const box = $("#preview"); renderToken++;
+  const url = fileUrl(f.path), k = kindOf(f.name), name = esc(f.name);
+  document.querySelectorAll(".file").forEach(el => el.classList.toggle("on", el.dataset.path === f.path));
+  if (k.view === "pdf") return showPdf(box, url);
+  if (k.view === "image"){ box.innerHTML = `<div class="ptool"><span class="info">${name}</span><a class="btn sm" href="${url}" target="_blank" rel="noopener">${ICONS.ext}Open full size</a></div><div class="imgbox"><img src="${url}" alt="${name}"></div>`; return; }
+  if (k.view === "video"){ box.innerHTML = `<div class="ptool"><span class="info">${name}</span></div><div class="media"><video src="${url}" controls playsinline preload="metadata"></video></div>`; return; }
+  if (k.view === "audio"){ box.innerHTML = `<div class="ptool"><span class="info">${name}</span></div><audio src="${url}" controls preload="metadata"></audio>`; return; }
+  if (k.view === "html"){ box.innerHTML = `<div class="ptool"><span class="info">Interactive · drag to rotate, scroll to zoom</span><a class="btn sm primary" href="${url}" target="_blank" rel="noopener">${ICONS.full}Open full screen</a></div><div class="media"><iframe src="${url}" title="${name}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>`; return; }
+  if (k.view === "text"){
+    box.innerHTML = `<div class="ptool"><span class="info">${name}</span></div><pre>Loading…</pre>`;
+    const token = renderToken;
+    fetch(url).then(r => r.text()).then(t => { if (token === renderToken) box.querySelector("pre").textContent = t.length > 200000 ? t.slice(0,200000) + "\n…" : t; })
+      .catch(() => { box.querySelector("pre").textContent = "Couldn't load this file. Use Download instead."; });
+    return;
+  }
+  if (k.view === "office"){
+    if (officeViewerOK() && OFFICE_SUPPORTED.includes(extOf(f.name))){
+      box.innerHTML = `<div class="ptool"><span class="info">${name} · online viewer by Microsoft</span><a class="btn sm" href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}" target="_blank" rel="noopener">${ICONS.full}Full screen</a></div>
+        <div class="media office"><iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}" title="${name}" loading="lazy" allowfullscreen></iframe></div>
+        <p style="color:var(--mu);font-size:12.5px;margin-top:8px">If the preview stays blank, the file may be too large for the online viewer (PowerPoint and Word up to 10 MB, Excel up to 5 MB). Use Download instead.</p>`;
+    } else {
+      box.innerHTML = `<div class="notice">${ICONS.info}<div><b>${name}</b><br>The online preview for ${k.label} files works once the site is live on the web. You can download the file now.</div></div>`;
+    }
+    return;
+  }
+  box.innerHTML = `<div class="notice">${ICONS.info}<div><b>${name}</b><br>This file type can't be previewed in the browser. Use the download button to save it.</div></div>`;
+}
+
+/* ---------- download all as ZIP ---------- */
+let zipReady = null;
+function loadZip(){
+  if (zipReady) return zipReady;
+  zipReady = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+    s.onload = () => res(window.JSZip); s.onerror = () => { zipReady = null; rej(new Error("zip")); }; document.head.appendChild(s); });
+  return zipReady;
+}
+async function downloadAll(d, btn){
+  const fl = filesOf(d.n); const old = btn.innerHTML;
+  try {
+    btn.disabled = true; btn.innerHTML = `<span class="spin"></span>Preparing…`;
+    const JSZip = await loadZip(); const zip = new JSZip();
+    let i = 0;
+    for (const f of fl){ btn.innerHTML = `<span class="spin"></span>${++i} / ${fl.length}`; const r = await fetch(fileUrl(f.path)); if (!r.ok) throw new Error(f.name); zip.file(f.name, await r.blob()); }
+    const blob = await zip.generateAsync({ type:"blob" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Day-${pad(d.n)}-${d.title.replace(/[^\w]+/g,"-").replace(/-+$/,"")}.zip`;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+    toast("ZIP downloaded");
+  } catch (e) { toast("Couldn't build the ZIP. Download the files one by one."); }
+  finally { btn.disabled = false; btn.innerHTML = old; }
+}
+
+/* ---------- day page ---------- */
+function fileRow(f, opts = {}){
+  const url = fileUrl(f.path), k = kindOf(f.name);
+  const when = f.uploaded ? new Date(f.uploaded).toLocaleDateString(undefined, { day:"numeric", month:"short" }) : "";
+  return `<div class="file" data-path="${esc(f.path)}">
+    ${fileIcon(f.name)}
+    <div class="fmeta"><b title="${esc(f.name)}">${esc(f.name)}</b><span>${k.label} · ${fmtSize(f.size)}${when ? " · " + when : ""}</span></div>
+    <div class="fbtns">
+      ${opts.preview && k.view ? `<button class="ib" data-act="view" title="Preview" aria-label="Preview ${esc(f.name)}">${ICONS.eye}</button>` : ""}
+      <button class="ib" data-act="copy" title="Copy direct link" aria-label="Copy link to ${esc(f.name)}">${ICONS.link}</button>
+      <a class="ib" href="${url}" download="${esc(f.name)}" title="Download" aria-label="Download ${esc(f.name)}">${ICONS.dl}</a>
+      ${opts.del ? `<button class="ib danger" data-act="del" title="Delete" aria-label="Delete ${esc(f.name)}">${ICONS.trash}</button>` : ""}
+    </div></div>`;
+}
+const PREVIEW_ORDER = ["pdf","ppt","html","video","word","excel","image","audio","text"];
+function bestPreview(fl){
+  for (const key of PREVIEW_ORDER){ const f = fl.find(x => (EXT[extOf(x.name)] || "other") === key); if (f) return f; }
+  return null;
+}
+async function renderDay(n){
+  const d = DAYS.find(x => x.n === n); if (!d) { location.hash = ""; return; }
+  const st = stageOf(d), prev = DAYS.find(x=>x.n===n-1), next = DAYS.find(x=>x.n===n+1);
+  document.title = `Day ${n}: ${d.title} · 30 Days of Networking`;
+  const root = $("#dayInner"); root.style.setProperty("--c", st.color); root.style.setProperty("--cg", st.color + "33");
+  root.innerHTML = `
+    <div class="crumbs"><a href="#">Home</a><span>/</span><a href="#roadmap" data-scroll="roadmap">Roadmap</a><span>/</span><span style="color:var(--tx)">Day ${n}</span></div>
+    <div class="dhead">
+      <div class="bignum"><span>DAY</span><b>${pad(n)}</b></div>
+      <div class="meta">
+        <span class="pill">Stage ${st.id} · ${st.name}</span>
+        <h1>${d.title}</h1>
+        <p>${d.sum}</p>
+        <div class="concepts">${d.concepts.map(c => `<span>${c}</span>`).join("")}</div>
+        <div class="actions">
+          <button class="btn sm primary" id="copyLink">${ICONS.link}Copy link to this day</button>
+          <a class="btn sm" id="shareLi" target="_blank" rel="noopener">${ICONS.share}Share on LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="viewer"><div class="pane" id="pane"><div class="loading"><span class="spin"></span>Loading this day's files…</div></div></div>
+    <div class="pager">
+      ${prev ? `<a href="#day-${pad(prev.n)}"><small>← DAY ${pad(prev.n)}</small><b>${prev.title}</b></a>` : `<a class="ghost"></a>`}
+      ${next ? `<a class="next" href="#day-${pad(next.n)}"><small>DAY ${pad(next.n)} →</small><b>${next.title}</b></a>` : `<a class="ghost"></a>`}
+    </div>`;
+  const link = dayLink(n);
+  $("#shareLi").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(link);
+  $("#copyLink").onclick = () => copy(link, "Link copied");
+  window.scrollTo(0, 0);
+
+  if (!loaded){ await loadManifest(); loaded = true; }
+  if (location.hash !== "#day-" + pad(n)) return;
+  const fl = filesOf(n);
+  if (!fl.length){
+    $("#pane").innerHTML = `<div class="soon"><div class="ring">${ICONS.clock}</div><h3>Day ${n} is coming soon</h3>
+      <p>The slides, notes and other files for “${d.title}” will appear here on the day it's posted. Follow <b>#30DaysOfNetworking</b> on LinkedIn so you don't miss it.</p></div>`;
+    return;
+  }
+  const total = fl.reduce((a,f) => a + (f.size || 0), 0);
+  $("#pane").innerHTML = `
+    <div class="filehead"><div><h2>Files for Day ${n}</h2><small>${fl.length} ${fl.length === 1 ? "file" : "files"} · ${fmtSize(total)} · free to download</small></div>
+      ${fl.length > 1 ? `<button class="btn sm primary" id="dlAll">${ICONS.zip}Download all (ZIP)</button>` : ""}</div>
+    <div class="files" id="fileList">${fl.map(f => fileRow(f, { preview:true })).join("")}</div>
+    <div class="preview" id="preview"></div>`;
+  if ($("#dlAll")) $("#dlAll").onclick = e => downloadAll(d, e.currentTarget);
+  $("#fileList").onclick = e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const f = fl.find(x => x.path === b.closest(".file").dataset.path);
+    if (b.dataset.act === "view"){ showPreview(f); $("#preview").scrollIntoView({ behavior:"smooth", block:"start" }); }
+    if (b.dataset.act === "copy") copy(fileUrl(f.path), "File link copied");
+  };
+  const best = bestPreview(fl); if (best) showPreview(best);
+}
+
+/* =====================================================================
+   UPLOAD PAGE — saves files to your GitHub repository
+   ===================================================================== */
+const LS = "dayhub-github";
+function getConn(){ try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } }
+function setConn(c){ try { c ? localStorage.setItem(LS, JSON.stringify(c)) : localStorage.removeItem(LS); } catch (e) {} }
+function guessRepo(){
+  let owner = CONFIG.githubUser, repo = CONFIG.githubRepo;
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if (m){ owner = owner || m[1]; const seg = location.pathname.split("/").filter(Boolean)[0]; repo = repo || (seg && seg !== "index.html" ? seg : m[1] + ".github.io"); }
+  return { owner, repo };
+}
+async function gh(conn, path, opts = {}){
+  const r = await fetch(`https://api.github.com/repos/${conn.owner}/${conn.repo}${path}`, {
+    ...opts, headers: { "Accept":"application/vnd.github+json", "Authorization":"Bearer " + conn.token, "X-GitHub-Api-Version":"2022-11-28", ...(opts.body ? { "Content-Type":"application/json" } : {}) } });
+  let data = null; try { data = await r.json(); } catch (e) {}
+  if (!r.ok){ const err = new Error((data && data.message) || ("GitHub error " + r.status)); err.status = r.status; throw err; }
+  return data;
+}
+const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+async function getSha(conn, path){
+  try { const j = await gh(conn, `/contents/${encPath(path)}?ref=${encodeURIComponent(CONFIG.branch)}`); return j.sha; }
+  catch (e) { if (e.status === 404) return null; throw e; }
+}
+function b64FromFile(file){ return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = rej; fr.readAsDataURL(file); }); }
+function b64FromText(t){ const bytes = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+function textFromB64(b){ const bin = atob(b.replace(/\n/g,"")); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
+function safeName(name){
+  const dot = name.lastIndexOf("."), base = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot + 1) : "";
+  const clean = s => s.normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[^\w.\-]+/g,"-").replace(/-+/g,"-").replace(/^[-.]+|[-.]+$/g,"");
+  const b = clean(base) || "file", e = clean(ext).toLowerCase();
+  return e ? `${b}.${e}` : b;
+}
+async function readRemoteManifest(conn){
+  try {
+    const j = await gh(conn, `/contents/${encPath(CONFIG.folder + "/manifest.json")}?ref=${encodeURIComponent(CONFIG.branch)}`);
+    return { data: JSON.parse(textFromB64(j.content)), sha: j.sha };
+  } catch (e) { if (e.status === 404) return { data: { days:{} }, sha: null }; throw e; }
+}
+async function writeManifest(conn, mutate, message){
+  for (let attempt = 0; attempt < 3; attempt++){
+    const { data, sha } = await readRemoteManifest(conn);
+    if (!data.days) data.days = {};
+    mutate(data); data.updated = new Date().toISOString();
+    try {
+      await gh(conn, `/contents/${encPath(CONFIG.folder + "/manifest.json")}`, { method:"PUT", body: JSON.stringify({ message, content: b64FromText(JSON.stringify(data, null, 1)), branch: CONFIG.branch, ...(sha ? { sha } : {}) }) });
+      MANIFEST = data; return data;
+    } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }
+  }
+  throw new Error("Couldn't save the file list. Please try again.");
+}
+
+let queue = [], busy = false, upDay = 1;
+function renderQueue(){
+  $("#queue").innerHTML = queue.map((q, i) => `<div class="q">${fileIcon(q.file.name)}
+    <div class="fmeta"><b title="${esc(q.file.name)}">${esc(q.file.name)}</b><span>${fmtSize(q.file.size)}${q.note ? " · " + esc(q.note) : ""}</span></div>
+    ${q.state === "ready" && !busy ? `<button class="ib" data-rm="${i}" aria-label="Remove">${ICONS.x}</button>` : `<span class="st ${q.state === "done" ? "ok" : q.state === "error" ? "err" : q.state === "ready" ? "" : "busy"}">${{ ready:"Ready", reading:"Reading…", sending:"Uploading…", done:"✓ Done", error:"Failed", toobig:"Too big" }[q.state]}</span>`}
+  </div>`).join("");
+  const ready = queue.filter(q => q.state === "ready").length;
+  $("#upBtn").disabled = busy || !ready;
+  $("#upBtn").textContent = busy ? "Uploading…" : ready ? `Upload ${ready} ${ready === 1 ? "file" : "files"} to Day ${upDay}` : "Upload";
+  $("#clearBtn").hidden = busy || !queue.length;
+}
+function addFiles(list){
+  for (const file of list){
+    const tooBig = file.size > CONFIG.maxMB * 1048576;
+    queue.push({ file, state: tooBig ? "toobig" : "ready", note: tooBig ? `over ${CONFIG.maxMB} MB` : "" });
+  }
+  $("#upMsg").innerHTML = ""; renderQueue();
+}
+function renderCurrent(){
+  const d = DAYS.find(x => x.n === upDay), fl = filesOf(upDay);
+  $("#curTitle").textContent = `Day ${upDay}: ${d.title}`;
+  $("#curSub").textContent = fl.length ? `${fl.length} ${fl.length === 1 ? "file" : "files"} visitors can view and download.` : "No files yet. Uploaded files appear here.";
+  $("#curFiles").innerHTML = fl.map(f => fileRow(f, { del:true })).join("");
+  $("#curLink").textContent = dayLink(upDay);
+}
+async function doUpload(){
+  const conn = getConn(); if (!conn || busy) return;
+  busy = true; $("#upMsg").innerHTML = ""; $("#linkOut").innerHTML = ""; renderQueue();
+  const day = upDay, folder = `${CONFIG.folder}/day-${pad(day)}`, added = [];
+  let failed = 0;
+  for (const q of queue.filter(x => x.state === "ready")){
+    try {
+      q.state = "reading"; renderQueue();
+      const content = await b64FromFile(q.file);
+      const name = safeName(q.file.name), path = `${folder}/${name}`;
+      q.state = "sending"; renderQueue();
+      const sha = await getSha(conn, path);
+      await gh(conn, `/contents/${encPath(path)}`, { method:"PUT", body: JSON.stringify({ message:`Day ${day}: upload ${name}`, content, branch: CONFIG.branch, ...(sha ? { sha } : {}) }) });
+      added.push({ name, path, size: q.file.size, uploaded: new Date().toISOString() });
+      q.state = "done"; q.note = name !== q.file.name ? "saved as " + name : ""; renderQueue();
+    } catch (e) { failed++; q.state = "error"; q.note = e.message; renderQueue(); }
+  }
+  if (added.length){
+    try {
+      await writeManifest(conn, data => {
+        const l = (data.days[String(day)] || []).filter(f => !added.some(a => a.path === f.path));
+        data.days[String(day)] = [...l, ...added];
+      }, `Day ${day}: update file list`);
+    } catch (e) { $("#upMsg").innerHTML = `<div class="err-msg">Files uploaded, but the file list didn't save: ${esc(e.message)}. Press Upload again.</div>`; }
+  }
+  busy = false; renderQueue(); renderCurrent();
+  if (added.length){
+    $("#upMsg").innerHTML = `<div class="ok-msg">✓ ${added.length} ${added.length === 1 ? "file" : "files"} uploaded to Day ${day}${failed ? ` · ${failed} failed` : ""}. They appear on the site in about 1 minute.</div>`;
+    $("#linkOut").innerHTML = `<div class="linkbox"><code>${esc(dayLink(day))}</code><button class="btn sm primary" id="copyOut">Copy link for your post</button></div>`;
+    $("#copyOut").onclick = () => copy(dayLink(day), "Link copied. Paste it into your post");
+  } else if (failed){
+    $("#upMsg").innerHTML = `<div class="err-msg">Upload failed. Check your internet, and that your GitHub key has “Contents: Read and write” access.</div>`;
+  }
+}
+async function deleteFile(path){
+  const conn = getConn(); if (!conn) return;
+  const f = filesOf(upDay).find(x => x.path === path);
+  const row = document.querySelector(`#curFiles .file[data-path="${CSS.escape(path)}"]`);
+  const btn = row && row.querySelector('[data-act="del"]');
+  if (btn && !btn.dataset.armed){ btn.dataset.armed = 1; btn.style.color = "#FCA5A5"; btn.style.borderColor = "rgba(248,113,113,.6)"; btn.title = "Tap again to delete"; toast("Tap the bin again to delete " + f.name);
+    setTimeout(() => { if (btn.isConnected){ delete btn.dataset.armed; btn.style.color = ""; btn.style.borderColor = ""; } }, 4000); return; }
+  try {
+    if (row) row.style.opacity = .4;
+    const sha = await getSha(conn, path);
+    if (sha) await gh(conn, `/contents/${encPath(path)}`, { method:"DELETE", body: JSON.stringify({ message:`Day ${upDay}: delete ${f.name}`, sha, branch: CONFIG.branch }) });
+    await writeManifest(conn, data => { data.days[String(upDay)] = (data.days[String(upDay)] || []).filter(x => x.path !== path); if (!data.days[String(upDay)].length) delete data.days[String(upDay)]; }, `Day ${upDay}: update file list`);
+    renderCurrent(); toast("Deleted " + f.name);
+  } catch (e) { if (row) row.style.opacity = 1; toast("Couldn't delete: " + e.message); }
+}
+async function connect(){
+  const token = $("#tok").value.trim(), owner = $("#own").value.trim(), repo = $("#rep").value.trim();
+  const msg = $("#setupMsg");
+  if (!token || !owner || !repo){ msg.innerHTML = `<div class="err-msg">Fill in all three boxes.</div>`; return; }
+  $("#connectBtn").disabled = true; msg.innerHTML = `<div class="ok-msg" style="color:var(--mu)">Checking…</div>`;
+  try {
+    const conn = { token, owner, repo };
+    const info = await gh(conn, "");
+    if (info.permissions && info.permissions.push === false) throw new Error("This key can read but not upload. Give it “Contents: Read and write”.");
+    if (info.default_branch) CONFIG.branch = info.default_branch;
+    conn.branch = CONFIG.branch; setConn(conn); $("#tok").value = "";
+    toast("Connected to " + owner + "/" + repo); renderUpload();
+  } catch (e) {
+    msg.innerHTML = `<div class="err-msg">${e.status === 401 ? "The key is wrong or has expired." : e.status === 404 ? "Repository not found, or the key has no access to it." : esc(e.message)}</div>`;
+  } finally { $("#connectBtn").disabled = false; }
+}
+async function renderUpload(){
+  document.title = "Upload files · 30 Days of Networking";
+  window.scrollTo(0, 0);
+  const h = location.hostname, live = location.protocol === "https:" && !/(^localhost$|^127\.|claude\.ai$|claudeusercontent\.com$)/.test(h);
+  $("#envNote").hidden = live;
+  const conn = getConn();
+  $("#upSetup").hidden = !!conn; $("#upMain").hidden = !conn;
+  if (!conn){ const g = guessRepo(); if (!$("#own").value) $("#own").value = g.owner || ""; if (!$("#rep").value) $("#rep").value = g.repo || ""; return; }
+  if (conn.branch) CONFIG.branch = conn.branch;
+  $("#connTxt").textContent = `Connected to ${conn.owner}/${conn.repo}`;
+  try { const { data } = await readRemoteManifest(conn); MANIFEST = data.days ? data : { days:{} }; loaded = true; }
+  catch (e) { if (e.status === 401){ setConn(null); toast("Your GitHub key has expired. Please connect again."); return renderUpload(); } }
+  const firstEmpty = DAYS.find(d => !isLive(d.n));
+  if (!$("#daySel").options.length){ upDay = firstEmpty ? firstEmpty.n : 30; }
+  $("#daySel").innerHTML = DAYS.map(d => `<option value="${d.n}" ${d.n === upDay ? "selected" : ""}>Day ${pad(d.n)} · ${esc(d.title)}${isLive(d.n) ? `  (${filesOf(d.n).length})` : ""}</option>`).join("");
+  renderQueue(); renderCurrent();
+}
+function initUpload(){
+  $("#connectBtn").onclick = connect;
+  $("#tok").addEventListener("keydown", e => { if (e.key === "Enter") connect(); });
+  $("#discBtn").onclick = () => { setConn(null); queue = []; toast("Disconnected. Your key was removed from this device."); renderUpload(); };
+  $("#daySel").onchange = e => { upDay = +e.target.value; renderQueue(); renderCurrent(); $("#linkOut").innerHTML = ""; };
+  $("#fileIn").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
+  const drop = $("#drop");
+  ["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+  $("#queue").onclick = e => { const b = e.target.closest("[data-rm]"); if (b){ queue.splice(+b.dataset.rm, 1); renderQueue(); } };
+  $("#upBtn").onclick = doUpload;
+  $("#clearBtn").onclick = () => { queue = []; $("#upMsg").innerHTML = ""; renderQueue(); };
+  $("#curCopy").onclick = () => copy(dayLink(upDay), "Link copied");
+  $("#curFiles").onclick = e => {
+    const b = e.target.closest("[data-act]"); if (!b) return; const path = b.closest(".file").dataset.path;
+    if (b.dataset.act === "copy") copy(fileUrl(path), "File link copied");
+    if (b.dataset.act === "del") deleteFile(path);
+  };
+  addEventListener("beforeunload", e => { if (busy){ e.preventDefault(); e.returnValue = ""; } });
+}
+
+/* ---------- helpers ---------- */
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2400); }
+async function copy(text, okMsg){
+  try { await navigator.clipboard.writeText(text); toast(okMsg || "Copied"); }
+  catch (e) { const i = document.createElement("textarea"); i.value = text; i.style.position = "fixed"; i.style.opacity = "0"; document.body.appendChild(i); i.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} i.remove(); toast(ok ? (okMsg || "Copied") : text); }
+}
+let pendingScroll = null;
+function scrollToId(id){
+  if (!$("#homeView").hidden){ const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior:"smooth" }); }
+  else { pendingScroll = id; location.hash = ""; }
+}
+document.addEventListener("click", e => { const a = e.target.closest("[data-scroll]"); if (!a) return; e.preventDefault(); scrollToId(a.dataset.scroll); });
+
+/* ---------- router: #day-02 · #upload · ?day=2 ---------- */
+function show(view){ ["homeView","dayView","uploadView"].forEach(v => $("#" + v).hidden = v !== view); }
+function route(){
+  const m = location.hash.match(/^#day-(\d{1,2})$/);
+  const qd = new URLSearchParams(location.search).get("day");
+  const n = m ? +m[1] : (!location.hash && qd ? +qd : 0);
+  if (location.hash === "#upload"){ show("uploadView"); renderUpload(); return; }
+  if (n >= 1 && n <= 30){ show("dayView"); renderDay(n); return; }
+  const wasOther = $("#homeView").hidden;
+  show("homeView"); document.title = "30 Days of Networking & Telecom";
+  if (loaded){ renderStages(); renderGrid(); renderProgress(); }
+  if (pendingScroll){ const id = pendingScroll; pendingScroll = null; requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView()); }
+  else if (wasOther) window.scrollTo(0,0);
+  else if (location.hash.length > 1){ document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
+}
+addEventListener("hashchange", route);
+
+/* ---------- reveal on scroll ---------- */
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin:"0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach(el => rio.observe(el));
+
+/* ---------- 3D network globe ---------- */
+(function globe(){
+  const cv = $("#globe"), ctx = cv.getContext("2d");
+  const N = 260, R = 1, pts = [], links = [], packets = [];
+  const ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++){ const y = 1 - (i/(N-1))*2, r = Math.sqrt(1-y*y), th = ga*i; pts.push([Math.cos(th)*r, y, Math.sin(th)*r]); }
+  for (let i = 0; i < N; i++){
+    const ds = pts.map((p,j) => [j, (p[0]-pts[i][0])**2 + (p[1]-pts[i][1])**2 + (p[2]-pts[i][2])**2]).sort((a,b) => a[1]-b[1]);
+    for (let k = 1; k <= 3; k++){ const j = ds[k][0]; if (i < j) links.push([i,j]); }
+  }
+  const hubs = [3, 41, 77, 120, 158, 199, 230, 250, 18, 96];
+  const COLS = ["#22D3EE","#A78BFA","#F59E0B","#34D399","#F472B6"];
+  function spawn(){ const a = hubs[Math.random()*hubs.length|0]; let b = hubs[Math.random()*hubs.length|0]; if (a === b) return;
+    packets.push({ a:pts[a], b:pts[b], t:0, sp:0.004 + Math.random()*0.006, c:COLS[Math.random()*COLS.length|0] }); }
+  function slerp(a, b, t){ const dot = Math.max(-1, Math.min(1, a[0]*b[0]+a[1]*b[1]+a[2]*b[2])), om = Math.acos(dot), so = Math.sin(om) || 1e-6;
+    const k1 = Math.sin((1-t)*om)/so, k2 = Math.sin(t*om)/so, lift = 1 + 0.32*Math.sin(Math.PI*t);
+    return [(a[0]*k1+b[0]*k2)*lift, (a[1]*k1+b[1]*k2)*lift, (a[2]*k1+b[2]*k2)*lift]; }
+  let W = 0, H = 0, dpr = 1, rotY = 0, rotX = -0.35, drag = null, vY = 0.0022, visible = true;
+  function size(){ const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  addEventListener("resize", size); size();
+  cv.addEventListener("pointerdown", e => { drag = { x:e.clientX, y:e.clientY }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!drag) return; rotY += (e.clientX-drag.x)*0.006; rotX = Math.max(-1.2, Math.min(1.2, rotX + (e.clientY-drag.y)*0.004)); drag = { x:e.clientX, y:e.clientY }; });
+  addEventListener("pointerup", () => drag = null);
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
+  function proj(p){
+    const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+    let x = p[0]*cy - p[2]*sy, z = p[0]*sy + p[2]*cy; let y = p[1]*cx - z*sx; z = p[1]*sx + z*cx;
+    const s = Math.min(W,H)*0.38, f = 3.2 / (3.2 + z);
+    return [W/2 + x*s*f, H/2 - y*s*f, z];
+  }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame(){
+    requestAnimationFrame(frame);
+    if (!visible || $("#homeView").hidden) return;
+    if (!drag && !reduce) rotY += vY;
+    ctx.clearRect(0,0,W,H);
+    const s = Math.min(W,H)*0.38;
+    const g = ctx.createRadialGradient(W/2, H/2, s*0.2, W/2, H/2, s*1.35);
+    g.addColorStop(0, "rgba(34,211,238,0.10)"); g.addColorStop(0.7, "rgba(167,139,250,0.06)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W/2, H/2, s*1.35, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(34,211,238,0.18)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(W/2, H/2, s*1.02, 0, 7); ctx.stroke();
+    const P = pts.map(proj);
+    ctx.lineWidth = 0.8;
+    for (const [i,j] of links){ const a = P[i], b = P[j]; const depth = (a[2]+b[2])/2; const al = 0.05 + 0.32*Math.max(0, -depth);
+      ctx.strokeStyle = `rgba(148,180,230,${al})`; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); }
+    for (let i = 0; i < N; i++){ const p = P[i], front = p[2] < 0, hub = hubs.includes(i);
+      const r = hub ? 3.4 : 1.5; ctx.fillStyle = hub ? (front ? "#F59E0B" : "rgba(245,158,11,.35)") : (front ? "rgba(34,211,238,.9)" : "rgba(34,211,238,.25)");
+      ctx.beginPath(); ctx.arc(p[0], p[1], r * (front ? 1 : 0.7), 0, 7); ctx.fill();
+      if (hub && front){ ctx.strokeStyle = "rgba(245,158,11,.35)"; ctx.beginPath(); ctx.arc(p[0], p[1], 7 + 3*Math.sin(Date.now()/400 + i), 0, 7); ctx.stroke(); } }
+    if (Math.random() < 0.05 && packets.length < 14) spawn();
+    ctx.globalCompositeOperation = "lighter";
+    for (let k = packets.length-1; k >= 0; k--){
+      const pk = packets[k]; pk.t += pk.sp; if (pk.t >= 1){ packets.splice(k,1); continue; }
+      ctx.strokeStyle = pk.c; ctx.globalAlpha = 0.5; ctx.lineWidth = 1.4; ctx.beginPath();
+      for (let s2 = 0; s2 <= 24; s2++){ const tt = Math.max(0, pk.t - 0.25) + (pk.t - Math.max(0, pk.t-0.25)) * s2/24; const q = proj(slerp(pk.a, pk.b, tt)); s2 ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1]); }
+      ctx.stroke(); ctx.globalAlpha = 1;
+      const h = proj(slerp(pk.a, pk.b, pk.t)); ctx.fillStyle = pk.c; ctx.beginPath(); ctx.arc(h[0], h[1], 3, 0, 7); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+  frame();
+})();
+
+/* ---------- start ---------- */
+$("#footName").textContent = CONFIG.author;
+if (/^https:\/\//.test(CONFIG.linkedin)){ $("#footLinkedIn").href = CONFIG.linkedin; $("#footLinkedIn").hidden = false; }
+$("#q").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+initUpload(); renderStages(); renderChips(); renderGrid(); route();
+loadManifest().then(() => { loaded = true; renderStages(); renderGrid(); renderProgress(); });
+</script>
+</body>
+</html>

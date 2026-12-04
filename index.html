@@ -310,6 +310,26 @@ footer b{color:var(--tx)}
 .recap p{margin-bottom:10px}
 .recap ul{display:grid;gap:8px;margin:12px 0;padding-left:18px}
 .recap a{color:var(--cy)}
+/* ======== 3D upgrade ======== */
+.fx-stage{position:relative;margin-top:22px;border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#13214a,#050914 72%);box-shadow:0 30px 80px -40px var(--c,#22D3EE)}
+.fx-stage canvas{width:100%;height:clamp(340px,54vh,560px);touch-action:pan-y;cursor:grab}
+.fx-stage canvas:active{cursor:grabbing}
+.fx-stage:fullscreen canvas{height:calc(100vh - 110px)}
+.fx-top{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font:700 11px var(--mono);letter-spacing:.08em;color:var(--cy)}
+.fx-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:rgba(5,9,20,.65)}
+.fx-bar p{flex:1 1 260px;font-size:13.5px;color:var(--tx2)}
+.fx-hint{color:var(--mu)}
+.day{transform-style:preserve-3d;will-change:transform}
+.day:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.day:hover .dn,.day:hover h3{transform:translateZ(28px)}
+.day .dn,.day h3{transition:transform .2s}
+.day::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 60%);opacity:0;transition:opacity .2s}
+.day:hover::before{opacity:1}
+#fxStars,#fxWarp{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fxStars{z-index:-1}
+#fxWarp{z-index:90}
+.fx-pop{animation:fxPop .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes fxPop{from{opacity:0;transform:perspective(1100px) rotateX(14deg) translateY(40px) scale(.96)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body id="dayhub-root">
@@ -1217,6 +1237,203 @@ if (/^https:\/\//.test(CONFIG.linkedin)){ $("#footLinkedIn").href = CONFIG.linke
 $("#q").addEventListener("input", e => { query = e.target.value; renderGrid(); });
 initUpload(); renderStages(); renderChips(); renderGrid(); route();
 loadManifest().then(() => { loaded = true; renderStages(); renderGrid(); renderProgress(); });
+</script>
+<script>
+/* =====================================================================
+   3D UPGRADE — self-contained, no libraries. Removing this block
+   leaves the course site and the Upload page fully working.
+   ===================================================================== */
+(function fx(){
+const CY="#22D3EE", VI="#A78BFA", AM="#F59E0B", GR="#34D399", PK="#F472B6", RD="#F87171", WH="#E6EDF7", MU="#64748B";
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TAU = Math.PI*2, frac = v => v - Math.floor(v);
+const lerp = (a,b,u) => [a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u];
+const ring = (i,n,r,y=0,a=0) => [r*Math.cos(i/n*TAU+a), y, r*Math.sin(i/n*TAU+a)];
+
+/* ---------- tiny 3D engine on a 2D canvas (y points up) ---------- */
+function engine(cv, draw, opts = {}){
+  const ctx = cv.getContext("2d");
+  let yaw = opts.yaw ?? -.35, pit = opts.pit ?? .38, t = 0, last = 0, W = 0, H = 0, items = [], hits = [];
+  let down = null, moved = 0, seen = true, dead = false;
+  const api = { playing: !calm, speed: 1 };
+  const proj = p => {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit);
+    const x = p[0]*cy - p[2]*sy, z = p[0]*sy + p[2]*cy;
+    const y = p[1]*cp - z*sp, d = p[1]*sp + z*cp;
+    const k = 11/(11 + d), u = Math.min(W/(opts.w||11), H/(opts.h||7));
+    return [W/2 + x*k*u, H/2 - y*k*u, d, k*u];
+  };
+  const g = {
+    line(a,b,c=MU,w=1.5,al=1){ const A=proj(a),B=proj(b); items.push([(A[2]+B[2])/2, () => { ctx.globalAlpha=al; ctx.strokeStyle=c; ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke(); }]); },
+    path(pts,c,w,al){ for(let i=1;i<pts.length;i++) g.line(pts[i-1],pts[i],c,w,al); },
+    dot(p,r,c,label,id){ const P=proj(p), R=Math.max(1,r*P[3]); if(id!=null) hits.push([P[0],P[1],Math.max(R,16),id]);
+      items.push([P[2], () => { ctx.globalAlpha=1; const gr=ctx.createRadialGradient(P[0]-R*.3,P[1]-R*.3,0,P[0],P[1],R); gr.addColorStop(0,"#fff"); gr.addColorStop(.35,c); gr.addColorStop(1,c+"99");
+        ctx.shadowColor=c; ctx.shadowBlur=R*1.6; ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(P[0],P[1],R,0,TAU); ctx.fill(); ctx.shadowBlur=0; }]);
+      if(label) g.text([p[0],p[1]-r-.28,p[2]],label,WH); },
+    box(p,sx,sy,sz,c,label){ const v=[]; for(let i=0;i<8;i++) v.push(proj([p[0]+(i&1?sx:-sx)/2, p[1]+(i&2?sy:-sy)/2, p[2]+(i&4?sz:-sz)/2]));
+      [[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]].forEach(f => items.push([f.reduce((s,i)=>s+v[i][2],0)/4, () => {
+        ctx.beginPath(); f.forEach((i,j)=> j?ctx.lineTo(v[i][0],v[i][1]):ctx.moveTo(v[i][0],v[i][1])); ctx.closePath();
+        ctx.globalAlpha=.2; ctx.fillStyle=c; ctx.fill(); ctx.globalAlpha=.9; ctx.strokeStyle=c; ctx.lineWidth=1.2; ctx.stroke(); }]));
+      if(label) g.text([p[0],p[1]+sy/2+.28,p[2]],label,WH); },
+    text(p,s,c=WH,size=12){ const P=proj(p); items.push([-1e3+P[2], () => { ctx.globalAlpha=1; ctx.font=`700 ${W<520?size-2:size}px "JetBrains Mono",monospace`; ctx.textAlign="center"; ctx.textBaseline="middle";
+      const m=ctx.measureText(s).width/2+4, x=Math.max(m,Math.min(W-m,P[0])); ctx.lineJoin="round"; ctx.lineWidth=4; ctx.strokeStyle="rgba(5,9,20,.9)"; ctx.strokeText(s,x,P[1]); ctx.fillStyle=c; ctx.fillText(s,x,P[1]); }]); },
+    /* packets flowing a -> b */
+    flow(a,b,c,n=3,sp=.3,r=.11){ g.line(a,b,MU,1.2,.6); for(let i=0;i<n;i++) g.dot(lerp(a,b,frac(t*sp+i/n)),r,c); },
+  };
+  function paint(){
+    items=[]; hits=[]; ctx.clearRect(0,0,W,H);
+    for(let i=-5;i<=5;i++){ g.line([i,-2.4,-3],[i,-2.4,3],"#334155",1,.35); if(Math.abs(i)<=3) g.line([-5,-2.4,i],[5,-2.4,i],"#334155",1,.35); }
+    draw(g,t);
+    items.sort((a,b)=>b[0]-a[0]).forEach(i=>i[1]()); ctx.globalAlpha=1;
+  }
+  function frame(now){
+    if(dead) return;
+    if(!cv.isConnected){ dead = true; ro.disconnect(); io.disconnect(); return; }
+    const dt = Math.min(.05,(now-last)/1000 || 0); last = now;
+    if(seen && cv.offsetParent){
+      if(api.playing){ t += dt*api.speed; if(!down) yaw += dt*(opts.spin ?? .07); }
+      paint();
+    }
+    requestAnimationFrame(frame);
+  }
+  const size = () => { const r=cv.getBoundingClientRect(), d=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); };
+  const ro = new ResizeObserver(size); ro.observe(cv); size();
+  const io = new IntersectionObserver(e => seen = e[0].isIntersecting); io.observe(cv);
+  cv.addEventListener("pointerdown", e => { down=[e.clientX,e.clientY]; moved=0; });
+  cv.addEventListener("pointermove", e => { if(!down) return; const dx=e.clientX-down[0], dy=e.clientY-down[1]; moved+=Math.abs(dx)+Math.abs(dy); yaw -= dx*.008; if(e.pointerType==="mouse") pit=Math.max(-.2,Math.min(1.2,pit+dy*.006)); down=[e.clientX,e.clientY]; });
+  addEventListener("pointerup", () => down=null); addEventListener("pointercancel", () => down=null);
+  cv.addEventListener("click", e => { if(!opts.onPick || moved>8) return; const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const h=hits.map(h=>[Math.hypot(h[0]-x,h[1]-y),h]).filter(a=>a[0]<a[1][2]+6).sort((a,b)=>a[0]-b[0])[0]; if(h) opts.onPick(h[1][3]); });
+  requestAnimationFrame(frame);
+  return api;
+}
+
+/* ---------- reusable shapes ---------- */
+const wave = (g,fn,y,c,z=0,x0=-4.5,x1=4.5) => { const p=[]; for(let i=0;i<=120;i++){ const x=x0+(x1-x0)*i/120; p.push([x,y+fn(x),z]); } g.path(p,c,2.2); };
+const square = (g,bits,y,c,t,z=0) => wave(g, x => bits[Math.floor(frac((x+4.5)/9 - t*.08)*bits.length)] ? .45 : -.45, y, c, z);
+const hub = (g,names,r,center,col,t) => { g.dot([0,0,0],.42,col,center); names.forEach((n,i)=>{ const p=ring(i,names.length,r,0,.4); g.flow([0,0,0],p,col,1,.4); g.dot(p,.24,CY,n); }); };
+const chain = (g,names,col,t,y=0) => { const n=names.length, at=i=>[-4.3+8.6*i/(n-1), y, 0]; names.forEach((s,i)=>{ g.box(at(i),.8,.8,.8,i%2?VI:CY); g.text([at(i)[0], y+(i%2?-.85:.85), 0],s); if(i) g.flow(at(i-1),at(i),col,2,.5); }); };
+const stack = (g,names,t,x=0,w=3.4) => { const n=names.length, step=4.4/n, cols=[CY,VI,AM,GR,PK,RD,CY], act=((Math.floor(t*1.4)%n)+n)%n; names.forEach((s,i)=>{ const y=2-step*i; g.box([x,y,0],w,step*.72,1.6,cols[i%7]); g.text([x,y,-.85],s,i===act?AM:WH); }); g.dot([x+w/2+.45, 2-step*act,0],.18,AM); };
+
+/* ---------- one scene for each day ---------- */
+const SCENES = [
+ ["Shannon's model: the message crosses a channel while noise disturbs it; feedback returns.", (g,t)=>{ chain(g,["Source","Transmitter","Channel","Receiver","Destination"],AM,t); for(let i=0;i<14;i++) g.dot([Math.sin(i*7+t*3)*.7, 1.1+Math.sin(i*3+t*5)*.5, Math.cos(i*5+t*2)*.7],.07,RD); g.text([0,2.1,0],"Noise",RD); g.flow([4.3,-1.5,0],[-4.3,-1.5,0],GR,3,.2); g.text([0,-1.9,0],"Feedback",GR); }],
+ ["An analog wave is continuous; a digital signal uses distinct levels.", (g,t)=>{ wave(g,x=>.8*Math.sin(x*2-t*3),1,CY); g.text([0,2.2,0],"Analog",CY); square(g,[1,0,1,1,0,0,1,0],-1.1,AM,t); g.text([0,-2,0],"Digital: 10110010",AM); }],
+ ["Simplex is one way, half-duplex takes turns, full-duplex runs both ways at once.", (g,t)=>{ [["Simplex",1.5],["Half-duplex",0],["Full-duplex",-1.5]].forEach(([n,y],k)=>{ g.box([-3.6,y,0],.7,.7,.7,CY); g.box([3.6,y,0],.7,.7,.7,VI); g.text([0,y+.6,0],n); const a=[-3.2,y,0], b=[3.2,y,0];
+    if(k===0) g.flow(a,b,AM); else if(k===1) Math.floor(t/2.5)%2 ? g.flow(b,a,GR) : g.flow(a,b,AM); else { g.flow([-3.2,y,-.4],[3.2,y,-.4],AM); g.flow([3.2,y,.4],[-3.2,y,.4],GR); } }); }],
+ ["Copper carries electrical signals, fiber carries light, radio travels through open space.", (g,t)=>{ const tw=s=>{ const p=[]; for(let i=0;i<=90;i++){ const x=-4+8*i/90, a=x*4+s+t*2; p.push([x,1.5+.28*Math.sin(a),.28*Math.cos(a)]); } return p; }; g.path(tw(0),AM,2.5); g.path(tw(Math.PI),WH,2); g.text([0,2.2,0],"Twisted pair",AM);
+    const z=[]; for(let i=0;i<=8;i++) z.push([-4+i, i%2?.35:-.35, 0]); g.line([-4,.4,0],[4,.4,0],CY,2); g.line([-4,-.4,0],[4,-.4,0],CY,2); g.path(z,GR,1.5); const u=frac(t*.25)*8, i=Math.floor(u); g.dot(lerp(z[i],z[i+1]||z[i],u-i),.16,GR); g.text([0,.75,0],"Optical fiber",GR);
+    g.line([-3.8,-2.3,0],[-3.8,-1.3,0],VI,3); for(let k=0;k<4;k++){ const r=frac(t*.35+k/4)*6, p=[]; for(let a=-8;a<=8;a++) p.push([-3.8+r*Math.cos(a/14), -1.3+r*Math.sin(a/14)*.5, 0]); g.path(p,VI,2,1-r/6.5); } g.text([.5,-2.1,0],"Radio",VI); }],
+ ["The same bits change a carrier's amplitude (ASK), frequency (FSK) or phase (PSK).", (g,t)=>{ const bits=[1,0,1,1,0,1], b=x=>bits[Math.min(5,Math.floor((x+4.5)/1.5))]; square(g,bits,2,AM,0); g.text([0,2.8,0],"Bits 101101",AM);
+    wave(g,x=>(b(x)?.45:.12)*Math.sin(x*9-t*4),.7,CY); g.text([-4,1.3,0],"ASK",CY); wave(g,x=>.4*Math.sin(x*(b(x)?12:6)-t*4),-.5,VI); g.text([-4,.1,0],"FSK",VI); wave(g,x=>.4*Math.sin(x*9-t*4+(b(x)?0:Math.PI)),-1.7,GR); g.text([-4,-1.1,0],"PSK",GR); }],
+ ["Several inputs share one link through a multiplexer and are separated at the far end.", (g,t)=>{ const c=[CY,AM,GR,PK]; g.box([-1.8,0,0],.6,3,1,VI,"MUX"); g.box([1.8,0,0],.6,3,1,VI,"DEMUX"); g.line([-1.5,0,0],[1.5,0,0],WH,5,.35);
+    c.forEach((k,i)=>{ const y=1.4-i*.93, a=[-4.3,y,0], b=[4.3,y,0]; g.dot(a,.22,k); g.dot(b,.22,k); g.flow(a,[-2.1,y*.8,0],k,1,.5); g.flow([2.1,y*.8,0],b,k,1,.5); g.dot(lerp([-1.5,0,0],[1.5,0,0],frac(t*.4+i/4)),.17,k); }); g.text([0,-2,0],"One shared link (time slots shown)"); }],
+ ["Shape matters: star, ring, bus and full mesh connect the same devices differently.", (g,t)=>{ const k=Math.floor(t/4)%4, n=6, P=[...Array(n)].map((_,i)=>ring(i,n,2.6));
+    if(k===0){ g.box([0,0,0],.9,.5,.9,VI,"Switch"); P.forEach(p=>g.flow([0,0,0],p,AM,1,.4)); } if(k===1) P.forEach((p,i)=>g.flow(p,P[(i+1)%n],GR,1,.5)); if(k===2){ g.flow([-4,0,0],[4,0,0],AM,3,.2); P.forEach((p,i)=>{ const x=-3+i*1.2, z=i%2?1.6:-1.6; g.line([x,0,0],[x,0,z]); P[i]=[x,0,z]; }); } if(k===3) P.forEach((p,i)=>P.slice(i+1).forEach(q=>g.flow(p,q,PK,1,.3,.07)));
+    P.forEach(p=>g.dot(p,.28,CY)); g.text([0,2,0],["Star","Ring","Bus","Full mesh"][k],AM,16); }],
+ ["Data moves down seven layers, gaining control information along the way.", (g,t)=>stack(g,["7 Application","6 Presentation","5 Session","4 Transport","3 Network","2 Data Link","1 Physical"],t)],
+ ["The four TCP/IP layers beside the OSI layers they cover.", (g,t)=>{ stack(g,["Application (OSI 5-7)","Transport (OSI 4)","Internet (OSI 3)","Network access (OSI 1-2)"],t,0,5.2); }],
+ ["A path through real devices: modem, firewall, router, switch and access point.", (g,t)=>chain(g,["Modem","Firewall","Router","Switch","Access point"],AM,t)],
+ ["A switch learns MAC addresses and sends each frame only to the correct port.", (g,t)=>{ g.box([0,0,0],1.6,.6,1,VI,"Switch"); const P=[0,1,2,3].map(i=>ring(i,4,3,0,.6)), s=Math.floor(t/2)%4, d=(s+2)%4, u=frac(t/2); P.forEach((p,i)=>{ g.line(p,[0,0,0]); g.dot(p,.3,i===d?GR:CY,"PC "+"ABCD"[i]); }); g.dot(u<.5?lerp(P[s],[0,0,0],u*2):lerp([0,0,0],P[d],u*2-1),.2,AM); g.text([0,2,0],`Frame: PC ${"ABCD"[s]} to PC ${"ABCD"[d]}`,AM); }],
+ ["NAT lets private addresses share one public IPv4 address.", (g,t)=>{ g.box([.4,0,0],1,1,1,VI,"Router NAT"); ["192.168.1.10","192.168.1.11","192.168.1.12"].forEach((s,i)=>{ const p=[-3.6,1.6-i*1.6,0]; g.flow(p,[.4,0,0],CY,2,.35); g.dot(p,.27,CY,s); }); g.flow([.4,0,0],[3.8,0,0],AM,3,.4); g.dot([3.8,0,0],.55,GR,"Internet"); g.text([2.2,.8,0],"203.0.113.5",AM); }],
+ ["A /24 network split into four /26 subnets with 62 usable hosts each.", (g,t)=>{ const a=Math.floor(t/1.8)%4, s=Math.min(1,t/2); [".0",".64",".128",".192"].forEach((n,i)=>{ const x=(-3+i*2)*(.7+.3*s); g.box([x,0,0],1.5*(i===a?1.1:1),i===a?2.2:1.6,1.4,[CY,VI,AM,GR][i],n+"/26"); for(let k=0;k<9;k++) g.dot([x-.4+(k%3)*.4,-.4+Math.floor(k/3)*.4,0],.07,i===a?WH:MU); }); g.text([0,-1.9,0],"192.168.10.0/24 = 4 x 62 hosts",AM); }],
+ ["IPv4 has 32 bits. IPv6 has 128 bits, four times the length.", (g,t)=>{ for(let i=0;i<32;i++) g.box([-3.9+i*.25,1.4,0],.18,.35,.35,AM); g.text([0,2.2,0],"IPv4: 32 bits",AM); for(let i=0;i<128;i++){ const a=i*.3+t*.5; g.dot([-4+i*.063, -.6+Math.sin(a)*.9, Math.cos(a)*.9],.07,i%16<8?CY:VI); } g.text([0,-2,0],"IPv6: 128 bits, 2001:db8::1",CY); }],
+ ["TCP opens a connection with SYN, SYN-ACK and ACK before sending data.", (g,t)=>{ g.box([-3.5,0,0],1,3.4,1,CY,"Client"); g.box([3.5,0,0],1,3.4,1,VI,"Server"); const s=Math.floor(t/1.6)%4, u=frac(t/1.6), y=1.2-s*.8, a=[-3,y,0], b=[3,y,0], m=["SYN","SYN-ACK","ACK","Data"];
+    for(let i=0;i<=s;i++) g.line([-3,1.2-i*.8,0],[3,1.2-i*.8,0],MU,1,.5); const p=s===1?lerp(b,a,u):lerp(a,b,u); g.dot(p,.22,AM); g.text([p[0],p[1]+.4,0],m[s],AM,14); }],
+ ["Everyday protocols: DNS, DHCP, HTTPS, FTP, SMTP and SSH.", (g,t)=>hub(g,["DNS","DHCP","HTTPS","FTP","SMTP","SSH"],3,"You",AM,t)],
+ ["Each router looks at the destination and forwards the packet to the next hop.", (g,t)=>{ const P=[[-4.2,0,0],[-2,1,-1],[0,-.3,1],[2,1,0],[4.2,0,0]]; P.forEach((p,i)=>g.dot(p,.35,i%4?VI:CY,["Your PC","Gateway","Router 2","Router 3","Server"][i])); P.slice(1).forEach((p,i)=>g.line(P[i],p)); const u=frac(t*.15)*4, i=Math.floor(u); g.dot(lerp(P[i],P[i+1],u-i),.2,AM); g.line([-2,1,-1],[0,1.8,-1.8],MU,1,.4); g.dot([0,1.8,-1.8],.22,MU); }],
+ ["Dynamic routing finds another path when a link fails.", (g,t)=>{ const A=[-4,0,0],B=[-1.3,1.4,0],C=[1.3,1.4,0],D=[4,0,0],E=[0,-1.4,0], bad=Math.floor(t/4)%2;
+    g.line(A,B); g.line(C,D); g.line(B,C,bad?RD:MU,bad?3:1.5); g.line(A,E); g.line(E,D); const P=bad?[A,E,D]:[A,B,C,D]; P.slice(1).forEach((p,i)=>g.flow(P[i],p,GR,2,.6)); [A,B,C,D,E].forEach((p,i)=>g.dot(p,.33,CY,"R"+(i+1))); g.text([0,2.2,0],bad?"Link down: new path chosen":"Best path",bad?RD:GR,14); }],
+ ["VoIP turns voice into packets; SIP sets up the call and RTP carries the audio.", (g,t)=>{ wave(g,x=>.6*Math.sin(x*6-t*5)*Math.sin(x*2),0,CY,0,-4.6,-2.2); g.text([-3.4,1.1,0],"Voice",CY); g.box([-1.4,0,0],.9,1,1,VI,"Codec"); g.flow([-.9,0,0],[3.6,0,0],AM,6,.25,.15); g.text([1.3,.6,0],"RTP packets",AM); g.box([4.1,0,0],.7,1.3,.5,GR,"Phone"); g.flow([-1.4,-1.4,0],[4.1,-1.4,0],PK,1,.2); g.text([1.3,-1.9,0],"SIP signalling",PK); }],
+ ["An access point shares the air with every device, on 2.4, 5 or 6 GHz.", (g,t)=>{ g.box([0,-.6,0],1,.4,1,VI,"Access point"); for(let k=0;k<4;k++){ const r=frac(t*.25+k/4)*4, p=[]; for(let i=0;i<=48;i++) p.push([r*Math.cos(i/48*TAU),-.6,r*Math.sin(i/48*TAU)]); g.path(p,CY,2,1-r/4.2); } ["Laptop","Phone","TV","Camera"].forEach((n,i)=>g.dot(ring(i,4,3,.6,.5),.28,GR,n)); }],
+ ["As a phone moves, the network hands the call from one cell to the next.", (g,t)=>{ const x=Math.sin(t*.5)*3.6, cells=[-3,0,3], near=cells.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a); cells.forEach((c,i)=>{ const p=[]; for(let k=0;k<=6;k++) p.push([c+1.55*Math.cos(k/6*TAU),-1.6,1.55*Math.sin(k/6*TAU)]); g.path(p,c===near?GR:MU,2); g.line([c,-1.6,0],[c,.8,0],VI,3); g.dot([c,.9,0],.2,VI,"Cell "+(i+1)); }); g.flow([near,.9,0],[x,-1.1,.8],GR,3,.8); g.dot([x,-1.1,.8],.24,AM,"Phone"); }],
+ ["Network slicing: one physical 5G network, several virtual networks for different needs.", (g,t)=>{ g.line([-4,-.2,0],[-4,2,0],VI,4); g.dot([-4,2,0],.28,VI,"5G site"); [["eMBB: speed",1.4,CY,7,.5],["URLLC: low delay",0,AM,2,1.1],["mMTC: many devices",-1.4,GR,14,.2]].forEach(([n,y,c,k,s])=>{ g.box([.6,y,0],6.4,.6,.9,c); g.flow([-2.6,y,0],[3.8,y,0],c,k,s*.5,.1); g.text([.6,y+.55,0],n,c); }); }],
+ ["Long-distance fiber crosses the sea floor, with amplifiers along the route.", (g,t)=>{ const P=[]; for(let i=0;i<=24;i++){ const x=-4.4+8.8*i/24; P.push([x,.8-2.4*Math.sin(Math.PI*i/24),0]); } g.path(P,CY,3); [CY,AM,GR,PK].forEach((c,k)=>{ for(let n=0;n<2;n++){ const u=frac(t*.1+k/8+n/2)*24, i=Math.floor(u); g.dot(lerp(P[i],P[i+1],u-i),.13,c); } }); [6,12,18].forEach(i=>g.box(P[i],.4,.4,.4,VI)); g.dot(P[0],.4,GR,"Karachi"); g.dot(P[24],.4,GR,"Far shore"); g.text([0,.9,0],"Sea level"); for(let x=-4;x<4;x++) g.line([x,.6+.1*Math.sin(x+t*2),0],[x+1,.6+.1*Math.sin(x+1+t*2),0],"#38BDF8",1,.6); }],
+ ["SD-WAN picks a path between offices across MPLS, broadband and mobile links.", (g,t)=>{ const A=[-4,0,0],B=[4,0,0], k=Math.floor(t/3)%3; [["MPLS",1.5,VI],["Broadband VPN",0,CY],["4G / 5G",-1.5,GR]].forEach(([n,y,c],i)=>{ const m=[0,y,0]; if(i===k){ g.flow(A,m,AM,3,.8); g.flow(m,B,AM,3,.8); } else { g.line(A,m,c,1.5,.5); g.line(m,B,c,1.5,.5); } g.dot(m,.2,c,n); }); g.box(A,1,1,1,CY,"Office A"); g.box(B,1,1,1,CY,"Office B"); }],
+ ["A firewall lets allowed traffic through and blocks the rest.", (g,t)=>{ for(let y=0;y<5;y++) for(let z=0;z<4;z++) g.box([0,-1.6+y*.75,-1.1+z*.72],.25,.65,.62,AM); for(let i=0;i<7;i++){ const u=frac(t*.22+i/7), bad=i%3===0, y=-1.4+(i*.53)%2.8; const x= bad && u>.5 ? -(u-.5)*5 : -4+u*8; g.dot([x,y,(i%4-1.5)*.6],.2,bad?RD:GR); } g.text([-3.4,2.2,0],"Internet",RD); g.text([0,2.6,0],"Firewall",AM); g.text([3.4,2.2,0],"Your network",GR); }],
+ ["Data is encrypted before it crosses the network and decrypted only with the right key.", (g,t)=>{ g.box([-1.8,0,0],1,1.2,1,VI,"Encrypt"); g.box([1.8,0,0],1,1.2,1,VI,"Decrypt"); g.flow([-4.4,0,0],[-2.3,0,0],GR,2,.5); g.flow([-1.3,0,0],[1.3,0,0],RD,4,.35); g.flow([2.3,0,0],[4.4,0,0],GR,2,.5); g.text([-3.6,.6,0],"HELLO",GR); g.text([0,.6,0],["x9#Qf","7@kLz","Pm$2r"][Math.floor(t*2)%3],RD); g.text([3.6,.6,0],"HELLO",GR); g.text([0,-1.6,0],"Public key exchange, then AES session",AM); }],
+ ["QoS gives voice priority over video and downloads when the link is busy.", (g,t)=>{ [["Voice (first)",1.4,GR,.8],["Video",0,AM,.45],["Download",-1.4,MU,.18]].forEach(([n,y,c,s])=>{ g.flow([-4,y,0],[0,y*.4,0],c,5,s*.5,.15); g.text([-3.2,y+.5,0],n,c); }); g.box([.5,0,0],.9,2,1,VI,"QoS queue"); g.flow([1,0,0],[4.4,0,0],CY,6,.35,.14); }],
+ ["SDN: one controller programs many switches. Control and data planes are separate.", (g,t)=>{ g.box([0,1.7,0],2.4,.6,1.2,AM,"SDN controller"); const P=[0,1,2,3].map(i=>[-3.3+i*2.2,-1,i%2?1:-1]); P.forEach((p,i)=>{ g.flow([0,1.4,0],p,AM,2,.4,.08); if(i) g.flow(P[i-1],p,CY,3,.5); g.box(p,.9,.4,.9,VI,"Switch "+(i+1)); }); g.text([-3.6,1.7,0],"Control plane",AM); g.text([-3.4,-1.9,0],"Data plane",CY); }],
+ ["Sensors send data to a nearby edge server; the cloud does the heavy work.", (g,t)=>{ [[0,0],[-.7,.2],[.7,.2]].forEach(([x,y])=>g.dot([x,1.7+y,0],.6,CY)); g.text([0,2.8,0],"Cloud",CY); g.box([0,0,0],1.4,.6,1,VI,"Edge server"); g.flow([0,.4,0],[0,1.3,0],CY,2,.4); ["Sensor","Camera","Watch","Car"].forEach((n,i)=>{ const p=ring(i,4,3.2,-1.5,.5); g.flow(p,[0,0,0],GR,2,.5); g.dot(p,.25,GR,n); }); }],
+ ["Troubleshoot from the bottom up: cable, link, IP, ports, application.", (g,t)=>stack(g,["Application","Ports","IP: ping, traceroute","Link","Cable"],-t-.7,0,4.2)],
+];
+
+/* ---------- 3D stage on day and week pages ---------- */
+function addStage(){
+  const day = location.hash.match(/^#day-(\d{1,2})$/), week = location.hash.match(/^#week-([1-4])$/);
+  const root = $("#dayInner"), head = root.querySelector(".dhead");
+  if (!(day || week) || !head || root.querySelector(".fx-stage")) return;
+  head.classList.add("fx-pop");
+  let list, label;
+  if (day){ const n = +day[1]; if (!SCENES[n-1]) return; list = [n]; label = `INTERACTIVE 3D · DAY ${n}`; }
+  else { const w = WEEKS[+week[1]-1]; list = DAYS.filter(d => d.n >= w.from && d.n <= w.to).map(d => d.n); label = `3D RECAP · WEEK ${w.w}`; }
+  const box = document.createElement("div"); box.className = "fx-stage fx-pop";
+  box.innerHTML = `<canvas role="img" aria-label="Animated 3D diagram"></canvas><div class="fx-top"><span>${label}</span><span class="fx-hint">DRAG TO ROTATE</span></div>
+    <div class="fx-bar"><p></p>${list.length > 1 ? `<button class="btn sm" data-fx="prev" aria-label="Previous day">←</button><button class="btn sm" data-fx="next" aria-label="Next day">Next →</button>` : ""}
+    <button class="btn sm" data-fx="play">${calm ? "Play" : "Pause"}</button><button class="btn sm" data-fx="speed">1×</button><button class="btn sm primary" data-fx="full">Full screen</button></div>`;
+  head.after(box);
+  let i = 0, clock = 0, base = null;
+  const caption = () => box.querySelector("p").textContent = (list.length > 1 ? `Day ${list[i]}: ` : "") + SCENES[list[i]-1][0];
+  const api = engine(box.querySelector("canvas"), (g,t) => { if (base === null) base = t; clock = t; SCENES[list[i]-1][1](g, t - base); });
+  caption();
+  box.onclick = e => {
+    const b = e.target.closest("[data-fx]"); if (!b) return; const a = b.dataset.fx;
+    if (a === "play"){ api.playing = !api.playing; b.textContent = api.playing ? "Pause" : "Play"; }
+    if (a === "speed"){ api.speed = api.speed === 1 ? 2 : api.speed === 2 ? .5 : 1; b.textContent = api.speed + "×"; }
+    if (a === "full"){ document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen?.(); }
+    if (a === "prev" || a === "next"){ i = (i + (a === "next" ? 1 : list.length-1)) % list.length; base = clock; caption(); }
+  };
+  if (!box.requestFullscreen) box.querySelector('[data-fx="full"]').hidden = true;
+}
+
+/* ---------- 3D course journey (helix) on the home page ---------- */
+function addJourney(){
+  const sec = document.createElement("section"); sec.id = "journey";
+  sec.innerHTML = `<div class="wrap"><div class="sec-head"><h2>Fly through the 30 days</h2><p>Drag to spin the course spiral. Tap any glowing point to open that day.</p></div>
+    <div class="fx-stage" style="margin-top:0"><canvas role="img" aria-label="3D spiral of the 30 course days"></canvas><div class="fx-top"><span>3D COURSE MAP</span><span class="fx-hint">TAP A DAY</span></div></div></div>`;
+  $("#stagesSec").before(sec);
+  const at = i => { const a = i*.62; return [2.9*Math.cos(a), -2.2 + i*.158, 2.9*Math.sin(a)]; };
+  engine(sec.querySelector("canvas"), (g,t) => {
+    for (let i = 1; i < 30; i++) g.line(at(i-1), at(i), STAGES[DAYS[i].s-1].color, 2, .7);
+    DAYS.forEach((d,i) => { const live = isLive(d.n); g.dot(at(i), live ? .2 + .03*Math.sin(t*3+i) : .12, live ? STAGES[d.s-1].color : MU, null, d.n); g.text([at(i)[0], at(i)[1]+.3, at(i)[2]], String(d.n), live ? WH : MU, 11); });
+    const u = frac(t*.05)*29, k = Math.floor(u); g.dot(lerp(at(k), at(k+1), u-k), .13, WH);
+  }, { w:8, h:6.2, pit:.28, spin:.18, onPick: n => go("#day-" + pad(n)) });
+}
+
+/* ---------- star field + warp transition ---------- */
+function layer(id){ const c = document.createElement("canvas"); c.id = id; c.setAttribute("aria-hidden","true"); document.body.appendChild(c); return c; }
+const fit = c => { c.width = innerWidth; c.height = innerHeight; };
+const stars = layer("fxStars"), sx = stars.getContext("2d"), warp = layer("fxWarp"), wx = warp.getContext("2d");
+const S = [...Array(140)].map(() => [Math.random()-.5, Math.random()-.5, Math.random()]);
+fit(stars); fit(warp); addEventListener("resize", () => { fit(stars); fit(warp); drawStars(0); });
+function drawStars(dz){
+  sx.clearRect(0,0,stars.width,stars.height);
+  S.forEach(s => { s[2] -= dz; if (s[2] <= .05) s[2] += 1; const x = stars.width/2 + s[0]/s[2]*stars.width*.5, y = stars.height/2 + s[1]/s[2]*stars.height*.5;
+    sx.fillStyle = `rgba(190,220,255,${(1-s[2])*.7})`; sx.fillRect(x, y, (1-s[2])*2.4, (1-s[2])*2.4); });
+}
+drawStars(0);
+if (!calm) (function loop(){ if (!document.hidden) drawStars(.0009); requestAnimationFrame(loop); })();
+function jump(){
+  if (calm) return; const start = performance.now();
+  (function f(now){ const u = Math.max(0, (now - start)/600); wx.clearRect(0,0,warp.width,warp.height); if (u >= 1) return;
+    const cx = warp.width/2, cy = warp.height/2, R = Math.hypot(cx,cy); wx.globalAlpha = Math.sin(u*Math.PI)*.8; wx.lineWidth = 2;
+    for (let i = 0; i < 90; i++){ const a = i*2.39996, r = R*frac(i*.137 + u*1.3), len = 20 + r*.25*u; wx.strokeStyle = i%2 ? CY : VI; wx.beginPath(); wx.moveTo(cx+Math.cos(a)*r, cy+Math.sin(a)*r); wx.lineTo(cx+Math.cos(a)*(r+len), cy+Math.sin(a)*(r+len)); wx.stroke(); }
+    requestAnimationFrame(f); })(start);
+}
+function go(hash){ location.hash = hash; }
+
+/* ---------- card tilt ---------- */
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest?.(".day"); if (!c || calm || e.pointerType !== "mouse") return;
+  const r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+  c.style.setProperty("--rx", ((.5-y)*12).toFixed(1)+"deg"); c.style.setProperty("--ry", ((x-.5)*14).toFixed(1)+"deg");
+  c.style.setProperty("--mx", x*100+"%"); c.style.setProperty("--my", y*100+"%");
+});
+
+addJourney();
+addEventListener("hashchange", () => { if (/^#(day|week)-/.test(location.hash)) jump(); addStage(); });
+addStage();
+})();
 </script>
 </body>
 </html>

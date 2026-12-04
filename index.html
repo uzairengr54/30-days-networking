@@ -305,6 +305,11 @@ footer b{color:var(--tx)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 [hidden]{display:none!important}
+.recap{margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--tx2)}
+.recap h2{font-size:20px;color:var(--tx);margin-bottom:10px}
+.recap p{margin-bottom:10px}
+.recap ul{display:grid;gap:8px;margin:12px 0;padding-left:18px}
+.recap a{color:var(--cy)}
 </style>
 </head>
 <body id="dayhub-root">
@@ -318,6 +323,7 @@ footer b{color:var(--tx)}
     </a>
     <div class="sp"></div>
     <a class="navlink hide-m" href="#roadmap" data-scroll="roadmap">Roadmap</a>
+    <a class="navlink hide-m" href="#weeks" data-scroll="weeks">Weekly recaps</a>
     <a class="navlink hide-m" href="#how" data-scroll="how">How it works</a>
     <a class="btn sm" href="#upload" title="Upload files (for the course owner)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="hide-xs">Upload</span></a>
     <a class="btn sm primary" id="navLatest" href="#day-01">Start learning</a>
@@ -382,6 +388,16 @@ footer b{color:var(--tx)}
           </label>
         </div>
         <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section id="weeks">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Weekly recaps</h2>
+          <p>One summary for each week, to connect the ideas and revise quickly.</p>
+        </div>
+        <div class="grid" id="weekGrid"></div>
       </div>
     </section>
 
@@ -538,6 +554,24 @@ const DAYS = [
   [30,4,"Troubleshooting and wrap-up","The tools engineers use every day, and a recap of the whole course.",["ping","traceroute","nslookup","Wireshark","Course recap"]],
 ].map(([n,s,title,sum,concepts]) => ({ n, s, title, sum, concepts }));
 
+/* ---------- weekly recaps (files are saved in files/week-0N) ---------- */
+const WEEKS = [
+  { w:1, from:1, to:7, title:"From one message to a whole network",
+    sum:"Communication, signals, modes, media, modulation, multiplexing and topologies.",
+    body:`<p><b>One voice note. Seven days of networking.</b> Imagine sending a voice note from Lahore to London.</p>
+    <ul>
+      <li><b>Communication:</b> you are the sender, your friend is the destination, and noise is always in the way.</li>
+      <li><b>Signals and modes:</b> your voice becomes bits, and your phone and Wi-Fi router take turns on the air (half-duplex).</li>
+      <li><b>Media and modulation:</b> radio carries it to the router, light carries it through fiber, and techniques like QAM place bits onto the wave.</li>
+      <li><b>Multiplexing:</b> your data shares links with many other users through time, frequency and wavelength.</li>
+      <li><b>Types and topologies:</b> it travels from your earbuds (PAN) to home Wi-Fi (LAN), across the city (MAN) and around the world (WAN).</li>
+    </ul>
+    <p><b>The big lesson:</b> networking is not seven separate topics. It is one chain, and each link depends on the others.</p>` },
+  { w:2, from:8,  to:14, title:"Models, devices and addressing", sum:"OSI, TCP/IP, devices, Ethernet, IPv4, subnetting and IPv6." },
+  { w:3, from:15, to:21, title:"Transport, routing and wireless", sum:"TCP and UDP, protocols, routing, VoIP, Wi-Fi and 4G." },
+  { w:4, from:22, to:30, title:"Advanced and modern networking", sum:"5G, backbones, WAN, security, QoS, SDN, cloud and troubleshooting." },
+].map(x => ({ ...x, n:100 + x.w }));   // 101-104 never clash with day numbers
+
 /* ===================================================================== */
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2,"0");
@@ -591,7 +625,10 @@ function fileIcon(name){ const k = kindOf(name); const e = extOf(name).slice(0,4
 /* ---------- site address helpers ---------- */
 const siteBase = () => location.origin + location.pathname.replace(/index\.html$/, "");
 const fileUrl = path => siteBase() + path.split("/").map(encodeURIComponent).join("/");
-const dayLink = n => siteBase() + "#day-" + pad(n);
+const isWeek = n => n > 100;
+const itemName = n => isWeek(n) ? `Week ${n - 100}` : `Day ${n}`;
+const itemOf = n => isWeek(n) ? WEEKS.find(x => x.n === n) : DAYS.find(x => x.n === n);
+const dayLink = n => siteBase() + (isWeek(n) ? "#week-" + (n - 100) : "#day-" + pad(n));
 
 /* ---------- manifest (list of uploaded files) ---------- */
 let MANIFEST = { days:{} };
@@ -640,7 +677,18 @@ function renderGrid(){
         <span class="go">${live ? fl.length + (fl.length === 1 ? " file" : " files") + " →" : "Preview →"}</span></div>
     </a>`; }).join("");
 }
+function renderWeeks(){
+  $("#weekGrid").innerHTML = WEEKS.map(w => {
+    const fl = filesOf(w.n), ready = fl.length > 0 || !!w.body;
+    return `<a class="day" href="#week-${w.w}" style="--c:${STAGES[w.w-1].color}">
+      <div class="top"><div class="dn">W${w.w}<small>DAYS ${w.from}–${w.to}</small></div>
+        <span class="badge ${ready?'live':''}">${ready?'● Live':'Coming soon'}</span></div>
+      <h3>${w.title}</h3><p>${w.sum}</p>
+      <div class="foot"><span></span><span class="go">${fl.length ? fl.length + (fl.length === 1 ? " file" : " files") + " →" : "Open →"}</span></div>
+    </a>`; }).join("");
+}
 function renderProgress(){
+  renderWeeks();
   const live = DAYS.filter(d => isLive(d.n)).length;
   $("#progTxt").textContent = live + " / 30 days live";
   $("#progBar").style.width = (live/30*100) + "%";
@@ -760,7 +808,7 @@ async function downloadAll(d, btn){
     let i = 0;
     for (const f of fl){ btn.innerHTML = `<span class="spin"></span>${++i} / ${fl.length}`; const r = await fetch(fileUrl(f.path)); if (!r.ok) throw new Error(f.name); zip.file(f.name, await r.blob()); }
     const blob = await zip.generateAsync({ type:"blob" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Day-${pad(d.n)}-${d.title.replace(/[^\w]+/g,"-").replace(/-+$/,"")}.zip`;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${isWeek(d.n) ? "Week-" + pad(d.n - 100) : "Day-" + pad(d.n)}-${d.title.replace(/[^\w]+/g,"-").replace(/-+$/,"")}.zip`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
     toast("ZIP downloaded");
   } catch (e) { toast("Couldn't build the ZIP. Download the files one by one."); }
@@ -840,6 +888,47 @@ async function renderDay(n){
   const best = bestPreview(fl); if (best) showPreview(best);
 }
 
+/* ---------- week page ---------- */
+async function renderWeek(k){
+  const w = WEEKS[k-1], st = STAGES[k-1], hash = "#week-" + k;
+  document.title = `Week ${k} recap · 30 Days of Networking`;
+  const root = $("#dayInner"); root.style.setProperty("--c", st.color); root.style.setProperty("--cg", st.color + "33");
+  const days = DAYS.filter(d => d.n >= w.from && d.n <= w.to);
+  root.innerHTML = `
+    <div class="crumbs"><a href="#">Home</a><span>/</span><a href="#weeks" data-scroll="weeks">Weekly recaps</a><span>/</span><span style="color:var(--tx)">Week ${k}</span></div>
+    <div class="dhead">
+      <div class="bignum"><span>WEEK</span><b>${pad(k)}</b></div>
+      <div class="meta">
+        <span class="pill">Days ${w.from}–${w.to}</span>
+        <h1>${w.title}</h1>
+        <p>${w.sum}</p>
+        <div class="concepts">${days.map(d => `<span><a href="#day-${pad(d.n)}">Day ${d.n} · ${d.title}</a></span>`).join("")}</div>
+        <div class="actions"><button class="btn sm primary" id="copyLink">${ICONS.link}Copy link to this week</button></div>
+      </div>
+    </div>
+    <div class="recap"><h2>Summary</h2>${w.body || "<p>The summary for this week will be added when the week is complete.</p>"}</div>
+    <div class="viewer"><div class="pane" id="pane"><div class="loading"><span class="spin"></span>Loading this week's files…</div></div></div>`;
+  $("#copyLink").onclick = () => copy(dayLink(w.n), "Link copied");
+  window.scrollTo(0, 0);
+  if (!loaded){ await loadManifest(); loaded = true; }
+  if (location.hash !== hash) return;
+  const fl = filesOf(w.n);
+  if (!fl.length){ $("#pane").innerHTML = `<div class="soon"><div class="ring">${ICONS.clock}</div><h3>Week ${k} files are coming soon</h3><p>The recap animation and other files will appear here.</p></div>`; return; }
+  $("#pane").innerHTML = `
+    <div class="filehead"><div><h2>Files for Week ${k}</h2><small>${fl.length} ${fl.length === 1 ? "file" : "files"} · free to download</small></div>
+      ${fl.length > 1 ? `<button class="btn sm primary" id="dlAll">${ICONS.zip}Download all (ZIP)</button>` : ""}</div>
+    <div class="files" id="fileList">${fl.map(f => fileRow(f, { preview:true })).join("")}</div>
+    <div class="preview" id="preview"></div>`;
+  if ($("#dlAll")) $("#dlAll").onclick = e => downloadAll(w, e.currentTarget);
+  $("#fileList").onclick = e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const f = fl.find(x => x.path === b.closest(".file").dataset.path);
+    if (b.dataset.act === "view"){ showPreview(f); $("#preview").scrollIntoView({ behavior:"smooth", block:"start" }); }
+    if (b.dataset.act === "copy") copy(fileUrl(f.path), "File link copied");
+  };
+  const best = bestPreview(fl); if (best) showPreview(best);
+}
+
 /* =====================================================================
    UPLOAD PAGE — saves files to your GitHub repository
    ===================================================================== */
@@ -900,7 +989,7 @@ function renderQueue(){
   </div>`).join("");
   const ready = queue.filter(q => q.state === "ready").length;
   $("#upBtn").disabled = busy || !ready;
-  $("#upBtn").textContent = busy ? "Uploading…" : ready ? `Upload ${ready} ${ready === 1 ? "file" : "files"} to Day ${upDay}` : "Upload";
+  $("#upBtn").textContent = busy ? "Uploading…" : ready ? `Upload ${ready} ${ready === 1 ? "file" : "files"} to ${itemName(upDay)}` : "Upload";
   $("#clearBtn").hidden = busy || !queue.length;
 }
 function addFiles(list){
@@ -911,8 +1000,8 @@ function addFiles(list){
   $("#upMsg").innerHTML = ""; renderQueue();
 }
 function renderCurrent(){
-  const d = DAYS.find(x => x.n === upDay), fl = filesOf(upDay);
-  $("#curTitle").textContent = `Day ${upDay}: ${d.title}`;
+  const d = itemOf(upDay), fl = filesOf(upDay);
+  $("#curTitle").textContent = `${itemName(upDay)}: ${d.title}`;
   $("#curSub").textContent = fl.length ? `${fl.length} ${fl.length === 1 ? "file" : "files"} visitors can view and download.` : "No files yet. Uploaded files appear here.";
   $("#curFiles").innerHTML = fl.map(f => fileRow(f, { del:true })).join("");
   $("#curLink").textContent = dayLink(upDay);
@@ -920,7 +1009,7 @@ function renderCurrent(){
 async function doUpload(){
   const conn = getConn(); if (!conn || busy) return;
   busy = true; $("#upMsg").innerHTML = ""; $("#linkOut").innerHTML = ""; renderQueue();
-  const day = upDay, folder = `${CONFIG.folder}/day-${pad(day)}`, added = [];
+  const day = upDay, folder = `${CONFIG.folder}/${isWeek(day) ? "week-" + pad(day - 100) : "day-" + pad(day)}`, added = [];
   let failed = 0;
   for (const q of queue.filter(x => x.state === "ready")){
     try {
@@ -929,7 +1018,7 @@ async function doUpload(){
       const name = safeName(q.file.name), path = `${folder}/${name}`;
       q.state = "sending"; renderQueue();
       const sha = await getSha(conn, path);
-      await gh(conn, `/contents/${encPath(path)}`, { method:"PUT", body: JSON.stringify({ message:`Day ${day}: upload ${name}`, content, branch: CONFIG.branch, ...(sha ? { sha } : {}) }) });
+      await gh(conn, `/contents/${encPath(path)}`, { method:"PUT", body: JSON.stringify({ message:`${itemName(day)}: upload ${name}`, content, branch: CONFIG.branch, ...(sha ? { sha } : {}) }) });
       added.push({ name, path, size: q.file.size, uploaded: new Date().toISOString() });
       q.state = "done"; q.note = name !== q.file.name ? "saved as " + name : ""; renderQueue();
     } catch (e) { failed++; q.state = "error"; q.note = e.message; renderQueue(); }
@@ -939,12 +1028,12 @@ async function doUpload(){
       await writeManifest(conn, data => {
         const l = (data.days[String(day)] || []).filter(f => !added.some(a => a.path === f.path));
         data.days[String(day)] = [...l, ...added];
-      }, `Day ${day}: update file list`);
+      }, `${itemName(day)}: update file list`);
     } catch (e) { $("#upMsg").innerHTML = `<div class="err-msg">Files uploaded, but the file list didn't save: ${esc(e.message)}. Press Upload again.</div>`; }
   }
   busy = false; renderQueue(); renderCurrent();
   if (added.length){
-    $("#upMsg").innerHTML = `<div class="ok-msg">✓ ${added.length} ${added.length === 1 ? "file" : "files"} uploaded to Day ${day}${failed ? ` · ${failed} failed` : ""}. They appear on the site in about 1 minute.</div>`;
+    $("#upMsg").innerHTML = `<div class="ok-msg">✓ ${added.length} ${added.length === 1 ? "file" : "files"} uploaded to ${itemName(day)}${failed ? ` · ${failed} failed` : ""}. They appear on the site in about 1 minute.</div>`;
     $("#linkOut").innerHTML = `<div class="linkbox"><code>${esc(dayLink(day))}</code><button class="btn sm primary" id="copyOut">Copy link for your post</button></div>`;
     $("#copyOut").onclick = () => copy(dayLink(day), "Link copied. Paste it into your post");
   } else if (failed){
@@ -961,8 +1050,8 @@ async function deleteFile(path){
   try {
     if (row) row.style.opacity = .4;
     const sha = await getSha(conn, path);
-    if (sha) await gh(conn, `/contents/${encPath(path)}`, { method:"DELETE", body: JSON.stringify({ message:`Day ${upDay}: delete ${f.name}`, sha, branch: CONFIG.branch }) });
-    await writeManifest(conn, data => { data.days[String(upDay)] = (data.days[String(upDay)] || []).filter(x => x.path !== path); if (!data.days[String(upDay)].length) delete data.days[String(upDay)]; }, `Day ${upDay}: update file list`);
+    if (sha) await gh(conn, `/contents/${encPath(path)}`, { method:"DELETE", body: JSON.stringify({ message:`${itemName(upDay)}: delete ${f.name}`, sha, branch: CONFIG.branch }) });
+    await writeManifest(conn, data => { data.days[String(upDay)] = (data.days[String(upDay)] || []).filter(x => x.path !== path); if (!data.days[String(upDay)].length) delete data.days[String(upDay)]; }, `${itemName(upDay)}: update file list`);
     renderCurrent(); toast("Deleted " + f.name);
   } catch (e) { if (row) row.style.opacity = 1; toast("Couldn't delete: " + e.message); }
 }
@@ -996,7 +1085,8 @@ async function renderUpload(){
   catch (e) { if (e.status === 401){ setConn(null); toast("Your GitHub key has expired. Please connect again."); return renderUpload(); } }
   const firstEmpty = DAYS.find(d => !isLive(d.n));
   if (!$("#daySel").options.length){ upDay = firstEmpty ? firstEmpty.n : 30; }
-  $("#daySel").innerHTML = DAYS.map(d => `<option value="${d.n}" ${d.n === upDay ? "selected" : ""}>Day ${pad(d.n)} · ${esc(d.title)}${isLive(d.n) ? `  (${filesOf(d.n).length})` : ""}</option>`).join("");
+  $("#daySel").innerHTML = DAYS.map(d => `<option value="${d.n}" ${d.n === upDay ? "selected" : ""}>Day ${pad(d.n)} · ${esc(d.title)}${isLive(d.n) ? `  (${filesOf(d.n).length})` : ""}</option>`).join("")
+    + WEEKS.map(w => `<option value="${w.n}" ${w.n === upDay ? "selected" : ""}>Week ${w.w} summary${isLive(w.n) ? `  (${filesOf(w.n).length})` : ""}</option>`).join("");
   renderQueue(); renderCurrent();
 }
 function initUpload(){
@@ -1043,6 +1133,8 @@ function route(){
   const n = m ? +m[1] : (!location.hash && qd ? +qd : 0);
   if (location.hash === "#upload"){ show("uploadView"); renderUpload(); return; }
   if (n >= 1 && n <= 30){ show("dayView"); renderDay(n); return; }
+  const wk = location.hash.match(/^#week-([1-4])$/);
+  if (wk){ show("dayView"); renderWeek(+wk[1]); return; }
   const wasOther = $("#homeView").hidden;
   show("homeView"); document.title = "30 Days of Networking & Telecom";
   if (loaded){ renderStages(); renderGrid(); renderProgress(); }

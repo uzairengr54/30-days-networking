@@ -98,6 +98,20 @@
     "uploaded": "2026-12-10T17:41:41.151Z"
    }
   ],
+  "11": [
+   {
+    "name": "Day11_Ethernet_Switching.pptx",
+    "path": "files/day-11/Day11_Ethernet_Switching.pptx",
+    "size": 2214531,
+    "uploaded": "2026-12-11T17:09:29.659Z"
+   },
+   {
+    "name": "Day11_Ethernet_Switching_Study_Guide.pdf",
+    "path": "files/day-11/Day11_Ethernet_Switching_Study_Guide.pdf",
+    "size": 1799074,
+    "uploaded": "2026-12-11T17:09:48.079Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -107,5 +121,5 @@
    }
   ]
  },
- "updated": "2026-12-10T17:41:41.181Z"
+ "updated": "2026-12-11T17:09:48.094Z"
 }

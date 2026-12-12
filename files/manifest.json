@@ -112,6 +112,20 @@
     "uploaded": "2026-12-11T17:09:48.079Z"
    }
   ],
+  "12": [
+   {
+    "name": "Day12_IPv4_Addressing.pptx",
+    "path": "files/day-12/Day12_IPv4_Addressing.pptx",
+    "size": 198305,
+    "uploaded": "2026-12-12T17:46:35.591Z"
+   },
+   {
+    "name": "Day12_IPv4_Addressing_Study_Guide.pdf",
+    "path": "files/day-12/Day12_IPv4_Addressing_Study_Guide.pdf",
+    "size": 160971,
+    "uploaded": "2026-12-12T17:46:38.952Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -121,5 +135,5 @@
    }
   ]
  },
- "updated": "2026-12-11T17:09:48.094Z"
+ "updated": "2026-12-12T17:46:38.962Z"
 }

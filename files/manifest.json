@@ -126,6 +126,20 @@
     "uploaded": "2026-12-12T17:46:38.952Z"
    }
   ],
+  "13": [
+   {
+    "name": "Day13_Subnetting_CIDR.pptx",
+    "path": "files/day-13/Day13_Subnetting_CIDR.pptx",
+    "size": 205115,
+    "uploaded": "2026-12-13T17:36:08.619Z"
+   },
+   {
+    "name": "Day13_Subnetting_CIDR_Study_Guide.pdf",
+    "path": "files/day-13/Day13_Subnetting_CIDR_Study_Guide.pdf",
+    "size": 132921,
+    "uploaded": "2026-12-13T17:36:12.087Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -135,5 +149,5 @@
    }
   ]
  },
- "updated": "2026-12-12T17:46:38.962Z"
+ "updated": "2026-12-13T17:36:12.111Z"
 }

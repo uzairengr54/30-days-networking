@@ -140,6 +140,20 @@
     "uploaded": "2026-12-13T17:36:12.087Z"
    }
   ],
+  "14": [
+   {
+    "name": "Day14_IPv6.pptx",
+    "path": "files/day-14/Day14_IPv6.pptx",
+    "size": 219129,
+    "uploaded": "2026-12-15T18:10:28.096Z"
+   },
+   {
+    "name": "Day14_IPv6_Study_Guide.pdf",
+    "path": "files/day-14/Day14_IPv6_Study_Guide.pdf",
+    "size": 2203573,
+    "uploaded": "2026-12-15T18:10:34.977Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -149,5 +163,5 @@
    }
   ]
  },
- "updated": "2026-12-13T17:36:12.111Z"
+ "updated": "2026-12-15T18:10:35.026Z"
 }

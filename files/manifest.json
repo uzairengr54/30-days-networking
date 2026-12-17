@@ -161,7 +161,21 @@
     "size": 2117560,
     "uploaded": "2026-12-07T17:58:36.770Z"
    }
+  ],
+  "102": [
+   {
+    "name": "Week2_Study_Guide.pdf",
+    "path": "files/week-02/Week2_Study_Guide.pdf",
+    "size": 1206102,
+    "uploaded": "2026-12-17T17:33:56.710Z"
+   },
+   {
+    "name": "Week2_Summary_Core_Networking.pptx",
+    "path": "files/week-02/Week2_Summary_Core_Networking.pptx",
+    "size": 1450273,
+    "uploaded": "2026-12-17T17:34:01.203Z"
+   }
   ]
  },
- "updated": "2026-12-15T18:10:35.026Z"
+ "updated": "2026-12-17T17:34:01.216Z"
 }

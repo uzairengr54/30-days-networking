@@ -154,6 +154,20 @@
     "uploaded": "2026-12-15T18:10:34.977Z"
    }
   ],
+  "15": [
+   {
+    "name": "Day15_TCP_UDP_Ports_Study_Guide.pdf",
+    "path": "files/day-15/Day15_TCP_UDP_Ports_Study_Guide.pdf",
+    "size": 2064509,
+    "uploaded": "2026-12-19T16:55:39.384Z"
+   },
+   {
+    "name": "Day15_TCP_UDP_Ports.pptx",
+    "path": "files/day-15/Day15_TCP_UDP_Ports.pptx",
+    "size": 1608031,
+    "uploaded": "2026-12-19T16:55:55.045Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -177,5 +191,5 @@
    }
   ]
  },
- "updated": "2026-12-17T17:34:01.216Z"
+ "updated": "2026-12-19T16:55:55.061Z"
 }

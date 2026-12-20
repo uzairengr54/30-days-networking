@@ -168,6 +168,20 @@
     "uploaded": "2026-12-19T16:55:55.045Z"
    }
   ],
+  "16": [
+   {
+    "name": "Day16_Application_Protocols_Study_Guide.pdf",
+    "path": "files/day-16/Day16_Application_Protocols_Study_Guide.pdf",
+    "size": 2540056,
+    "uploaded": "2026-12-20T18:03:32.567Z"
+   },
+   {
+    "name": "Day16_Application_Protocols.pptx",
+    "path": "files/day-16/Day16_Application_Protocols.pptx",
+    "size": 2342861,
+    "uploaded": "2026-12-20T18:03:43.533Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -191,5 +205,5 @@
    }
   ]
  },
- "updated": "2026-12-19T16:55:55.061Z"
+ "updated": "2026-12-20T18:03:43.967Z"
 }

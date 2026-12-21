@@ -182,6 +182,20 @@
     "uploaded": "2026-12-20T18:03:43.533Z"
    }
   ],
+  "17": [
+   {
+    "name": "Day17_Routing_Basics_Study_Guide.pdf",
+    "path": "files/day-17/Day17_Routing_Basics_Study_Guide.pdf",
+    "size": 2496266,
+    "uploaded": "2026-12-21T17:49:48.340Z"
+   },
+   {
+    "name": "Day17_Routing_Basics.pptx",
+    "path": "files/day-17/Day17_Routing_Basics.pptx",
+    "size": 1795826,
+    "uploaded": "2026-12-21T17:49:53.225Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -205,5 +219,5 @@
    }
   ]
  },
- "updated": "2026-12-20T18:03:43.967Z"
+ "updated": "2026-12-21T17:49:53.663Z"
 }

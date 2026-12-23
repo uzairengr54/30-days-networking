@@ -210,6 +210,20 @@
     "uploaded": "2026-12-22T17:48:46.229Z"
    }
   ],
+  "19": [
+   {
+    "name": "Day19_Telephony_PSTN_VoIP.pptx",
+    "path": "files/day-19/Day19_Telephony_PSTN_VoIP.pptx",
+    "size": 129632,
+    "uploaded": "2026-12-23T18:56:49.018Z"
+   },
+   {
+    "name": "Day19_Telephony_PSTN_VoIP_Study_Guide.pdf",
+    "path": "files/day-19/Day19_Telephony_PSTN_VoIP_Study_Guide.pdf",
+    "size": 104279,
+    "uploaded": "2026-12-23T18:56:52.618Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -233,5 +247,5 @@
    }
   ]
  },
- "updated": "2026-12-22T17:48:46.649Z"
+ "updated": "2026-12-23T18:56:53.080Z"
 }

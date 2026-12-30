@@ -224,6 +224,20 @@
     "uploaded": "2026-12-23T18:56:52.618Z"
    }
   ],
+  "20": [
+   {
+    "name": "Day20_WiFi_Study_Guide.pdf",
+    "path": "files/day-20/Day20_WiFi_Study_Guide.pdf",
+    "size": 1702154,
+    "uploaded": "2026-12-30T18:01:35.831Z"
+   },
+   {
+    "name": "Day20_WiFi.pptx",
+    "path": "files/day-20/Day20_WiFi.pptx",
+    "size": 1434950,
+    "uploaded": "2026-12-30T18:01:41.413Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -247,5 +261,5 @@
    }
   ]
  },
- "updated": "2026-12-23T18:56:53.080Z"
+ "updated": "2026-12-30T18:01:41.929Z"
 }

@@ -238,6 +238,20 @@
     "uploaded": "2026-12-30T18:01:41.413Z"
    }
   ],
+  "21": [
+   {
+    "name": "Day21_Cellular_1G_to_4G_Study_Guide.pdf",
+    "path": "files/day-21/Day21_Cellular_1G_to_4G_Study_Guide.pdf",
+    "size": 104010,
+    "uploaded": "2026-12-31T18:30:52.570Z"
+   },
+   {
+    "name": "Day21_Cellular_1G_to_4G.pptx",
+    "path": "files/day-21/Day21_Cellular_1G_to_4G.pptx",
+    "size": 91386,
+    "uploaded": "2026-12-31T18:31:07.755Z"
+   }
+  ],
   "101": [
    {
     "name": "Week1_Networking_Study_Guide_Advanced.docx",
@@ -261,5 +275,5 @@
    }
   ]
  },
- "updated": "2026-12-30T18:01:41.929Z"
+ "updated": "2026-12-31T18:31:08.921Z"
 }
